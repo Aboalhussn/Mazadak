@@ -54,6 +54,17 @@ online_auction/
 
 ---
 
+## Quick setup (Windows)
+
+Double-click **`setup.bat`** in the project folder. It:
+
+1. Finds Python 3.12 or newer, and offers to install Python 3.13 with `winget` if it is missing.
+2. Creates the `venv` virtual environment and installs the packages from `requirements.txt`.
+3. Creates the database tables (`migrate`).
+4. Asks whether to create an administrator account, add the demo data, schedule automatic closing, and start the site at http://127.0.0.1:8000.
+
+It is safe to run again: steps that are already done are skipped. The manual steps below do the same thing one by one.
+
 ## Installation (Windows)
 
 You need **Python 3.12 or newer**. Open PowerShell in the project folder.
