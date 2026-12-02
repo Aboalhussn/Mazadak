@@ -65,6 +65,10 @@ Double-click **`setup.bat`** in the project folder. It:
 
 It is safe to run again: steps that are already done are skipped. The manual steps below do the same thing one by one.
 
+After that, double-click **`run.bat`** whenever you want to use the site. It applies any new database changes, starts the server and opens http://127.0.0.1:8000 in the browser. Keep its window open while you use the site. If the site is already running, it just opens the browser.
+
+Forgot the administrator password? Run `venv\Scripts\python.exe manage.py changepassword <username>` in the project folder and type a new one.
+
 ## Installation (Windows)
 
 You need **Python 3.12 or newer**. Open PowerShell in the project folder.
