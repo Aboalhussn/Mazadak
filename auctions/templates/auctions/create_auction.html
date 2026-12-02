@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load i18n static money %}
+
+{% block title %}{% if item %}{% translate "Edit listing" %}{% else %}{% translate "Create listing" %}{% endif %}{% endblock %}
+{% block back %}{% if item %}{% url 'item_detail' item.pk as back_url %}{% else %}{% url 'dashboard' as back_url %}{% endif %}{% include "partials/back.html" with url=back_url %}{% endblock %}
+{% block page_title %}{% if item %}{% translate "Edit listing" %}{% else %}{% translate "Create listing" %}{% endif %}{% endblock %}
+{% block crumbs %}<a href="{% url 'dashboard' %}#listings">{% translate "My listings" %}</a><span aria-hidden="true">/</span>{% if item %}<a href="{% url 'item_detail' item.pk %}">{{ item.title }}</a>{% else %}<span>{% translate "New" %}</span>{% endif %}{% endblock %}
+
+{% block content %}
+{{ category_icons|json_script:"category-icons" }}
+<form method="post" enctype="multipart/form-data" class="wizard side" data-wizard novalidate>
+  {% csrf_token %}
+  <div class="steps" data-steps aria-label="{% translate 'Steps' %}"></div>
+
+  <div class="stack">
+    {% if form.non_field_errors %}<ul class="errorlist nonfield">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    {% if form.errors %}
+      <div class="notice warning">{% include "partials/icon.html" with name="alert" cls="ic-sm" %}{% translate "Please fix the highlighted fields." %}</div>
+    {% endif %}
+
+    {% translate "Item details" as s1 %}
+    <section class="wiz-step card" data-title="{{ s1 }}">
+      <div>
+        <h2 class="wiz-step-title">{{ s1 }}</h2>
+        <p class="muted small">{% translate "Describe your item so buyers know exactly what they are bidding on." %}</p>
+      </div>
+      {% include "partials/field.html" with field=form.title icon="file-text" %}
+      {% include "partials/field.html" with field=form.description %}
+      {% include "partials/field.html" with field=form.category %}
+    </section>
+
+    {% translate "Photos" as s2 %}
+    <section class="wiz-step card" data-title="{{ s2 }}" data-validate="photos">
+      <div>
+        <h2 class="wiz-step-title">{{ s2 }}</h2>
+        <p class="muted small">{% translate "Clear photos sell better. Drag a photo to change the order." %}</p>
+      </div>
+      {% include "partials/uploader.html" %}
+    </section>
+
+    {% translate "Price and schedule" as s3 %}
+    <section class="wiz-step card" data-title="{{ s3 }}">
+      <div>
+        <h2 class="wiz-step-title">{{ s3 }}</h2>
+        {% if form.currency != 'USD' %}
+          <p class="muted small">{% blocktranslate with currency=form.currency %}Enter prices in {{ currency }}. They are saved in US dollars at the exchange rate set by the administrator.{% endblocktranslate %}</p>
+        {% endif %}
+      </div>
+      {% if form.locked %}<div class="notice warning">{% include "partials/icon.html" with name="lock" cls="ic-sm" %}{% translate "Locked because this item already has bids." %}</div>{% endif %}
+      <div class="row-x" style="align-items:flex-start;flex-wrap:wrap">
+        <div class="grow" style="min-width:200px">{% include "partials/field.html" with field=form.starting_price icon="coins" hide_help=True %}</div>
+        <div class="grow" style="min-width:200px">{% include "partials/field.html" with field=form.min_increment icon="plus" hide_help=True %}</div>
+      </div>
+      {% include "partials/field.html" with field=form.start_time hide_help=True %}
+      {% include "partials/field.html" with field=form.end_time hide_help=True %}
+      <div class="notice info">{% include "partials/icon.html" with name="clock" cls="ic-sm" %}{% blocktranslate %}Times are in Baghdad time. If the opening time has already passed, the auction starts as soon as you publish.{% endblocktranslate %}</div>
+    </section>
+
+    {% translate "Review" as s4 %}
+    <section class="wiz-step card js-only" data-title="{{ s4 }}">
+      <div>
+        <h2 class="wiz-step-title">{{ s4 }}</h2>
+        <p class="muted small">{% translate "Check everything before you publish." %}</p>
+      </div>
+      <dl style="margin:0">
+        <div class="review-row"><div><dt>{% translate "Title" %}</dt><dd data-review="title"></dd></div><button type="button" class="link-btn" data-goto="0">{% translate "Edit" %}</button></div>
+        <div class="review-row"><div><dt>{% translate "Category" %}</dt><dd data-review="category"></dd></div><button type="button" class="link-btn" data-goto="0">{% translate "Edit" %}</button></div>
+        <div class="review-row"><div><dt>{% translate "Photos" %}</dt><dd data-review-photos></dd></div><button type="button" class="link-btn" data-goto="1">{% translate "Edit" %}</button></div>
+        <div class="review-row"><div><dt>{% translate "Starting price" %} ({{ form.currency }})</dt><dd data-review="starting_price"></dd></div><button type="button" class="link-btn" data-goto="2">{% translate "Edit" %}</button></div>
+        <div class="review-row"><div><dt>{% translate "Minimum increment" %} ({{ form.currency }})</dt><dd data-review="min_increment"></dd></div><button type="button" class="link-btn" data-goto="2">{% translate "Edit" %}</button></div>
+        <div class="review-row"><div><dt>{% translate "Opens" %}</dt><dd data-review="start_time"></dd></div><button type="button" class="link-btn" data-goto="2">{% translate "Edit" %}</button></div>
+        <div class="review-row"><div><dt>{% translate "Closes" %}</dt><dd data-review="end_time"></dd></div><button type="button" class="link-btn" data-goto="2">{% translate "Edit" %}</button></div>
+      </dl>
+    </section>
+
+    <div class="wiz-nav">
+      <button type="button" class="btn btn-outline js-only" data-wiz-prev hidden>{% include "partials/icon.html" with name="chevron-left" cls="ic-sm flip" %} {% translate "Previous" %}</button>
+      <button type="button" class="btn js-only" data-wiz-next>{% translate "Next" %} {% include "partials/icon.html" with name="chevron-right" cls="ic-sm flip" %}</button>
+      <button type="submit" class="btn" data-wiz-submit>{% include "partials/icon.html" with name="check" cls="ic-sm" %} {% if item %}{% translate "Save changes" %}{% else %}{% translate "Publish listing" %}{% endif %}</button>
+    </div>
+  </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/datetime.js' %}?v=1"></script>
+  <script src="{% static 'js/upload.js' %}?v=1"></script>
+  <script src="{% static 'js/wizard.js' %}?v=2"></script>
+{% endblock %}

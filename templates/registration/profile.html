@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load i18n money %}
+
+{% block title %}{% translate "Profile" %}{% endblock %}
+{% block page_title %}{% translate "Profile" %}{% endblock %}
+{% block crumbs %}<span>{% translate "Profile" %}</span>{% endblock %}
+
+{% block content %}
+<div class="profile-layout">
+  <div class="stack">
+    <div class="card profile-card">
+      <span class="avatar lg" aria-hidden="true">{{ user|initials }}</span>
+      <div class="grow">
+        <h2>{{ user.get_full_name|default:user.username }}</h2>
+        <div class="muted small">@{{ user.username }}</div>
+        <div class="row-x" style="gap:6px;margin-top:8px;flex-wrap:wrap">
+          {% include "partials/role_pill.html" with role=user.role label=user.get_role_display %}
+          <span class="pill">{% blocktranslate with date=user.date_joined|date:"j M Y" %}Joined {{ date }}{% endblocktranslate %}</span>
+        </div>
+      </div>
+    </div>
+    {# Phone: the Profile tab leads to Settings from here #}
+    <div class="card settings-card">
+      <a class="set-row" href="{% url 'settings' %}">
+        <span class="icon-box">{% include "partials/icon.html" with name="settings" cls="ic-sm" %}</span>
+        <span class="grow"><b>{% translate "Settings" %}</b><span>{% translate "Language, currency, password and log out" %}</span></span>
+        {% include "partials/icon.html" with name="chevron-right" cls="ic-sm chev flip" %}
+      </a>
+      <a class="set-row" href="{% url 'password_change' %}">
+        <span class="icon-box">{% include "partials/icon.html" with name="lock" cls="ic-sm" %}</span>
+        <span class="grow"><b>{% translate "Change password" %}</b><span>{% translate "Keep your account secure" %}</span></span>
+        {% include "partials/icon.html" with name="chevron-right" cls="ic-sm chev flip" %}
+      </a>
+      {% if user.is_admin %}
+        <a class="set-row" href="{% url 'admin:index' %}">
+          <span class="icon-box">{% include "partials/icon.html" with name="shield" cls="ic-sm" %}</span>
+          <span class="grow"><b>{% translate "Django admin" %}</b><span>{% translate "Categories, administrator accounts and all records" %}</span></span>
+          {% include "partials/icon.html" with name="chevron-right" cls="ic-sm chev flip" %}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card stack">
+    <h2 class="card-title">{% translate "Edit details" %}</h2>
+    <form method="post" class="stack" novalidate>
+      {% csrf_token %}
+      <div class="row-x" style="align-items:flex-start;flex-wrap:wrap">
+        <div class="grow" style="min-width:180px">{% include "partials/field.html" with field=form.first_name icon="user" %}</div>
+        <div class="grow" style="min-width:180px">{% include "partials/field.html" with field=form.last_name icon="user" %}</div>
+      </div>
+      {% include "partials/field.html" with field=form.email icon="mail" %}
+      {% include "partials/field.html" with field=form.phone icon="phone" %}
+      {% include "partials/field.html" with field=form.preferred_currency %}
+      <button type="submit" class="btn btn-block">{% include "partials/icon.html" with name="check" cls="ic-sm" %} {% translate "Save changes" %}</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

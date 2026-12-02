@@ -1,0 +1,11 @@
+{% load i18n %}
+{# Every Django message becomes a toast; app.js slides them in and dismisses them after ~2.6s. #}
+<div class="toasts" id="toasts" role="status" aria-live="polite">
+  {% for message in messages %}
+    <div class="toast{% if message.tags == 'error' %} error{% elif message.tags == 'success' %} success{% endif %}" data-toast>
+      {% if message.tags == 'error' %}{% include "partials/icon.html" with name="alert" cls="ic-sm" %}{% elif message.tags == 'success' %}{% include "partials/icon.html" with name="check" cls="ic-sm" %}{% else %}{% include "partials/icon.html" with name="info" cls="ic-sm" %}{% endif %}
+      <span>{{ message }}</span>
+      <button type="button" class="toast-close" data-toast-close aria-label="{% translate 'Close' %}">{% include "partials/icon.html" with name="x" cls="ic-xs" %}</button>
+    </div>
+  {% endfor %}
+</div>

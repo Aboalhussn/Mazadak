@@ -1,0 +1,25 @@
+{% load static i18n %}<!doctype html>
+{% comment %}
+  Rendered without a request context and without base.html, so it still works
+  when the error came from the database or a shared template.
+{% endcomment %}
+{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as LANGUAGE_BIDI %}
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% translate "Something went wrong" %} · Mazadak</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <main class="error-page" style="padding:16px">
+    <p class="error-code" style="text-align:center">500</p>
+    <div class="empty">
+      <span class="empty-icon"><svg class="ic" aria-hidden="true"><use href="{% static 'images/icons.svg' %}#alert"/></svg></span>
+      <h1 style="font-size:20px">{% translate "Something went wrong" %}</h1>
+      <p>{% translate "The error has been logged. Please try again in a moment." %}</p>
+      <a class="btn" href="/auctions/">{% translate "Back to live auctions" %}</a>
+    </div>
+  </main>
+</body>
+</html>

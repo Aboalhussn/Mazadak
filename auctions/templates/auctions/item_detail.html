@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+{% load i18n static money %}
+
+{% block title %}{{ item.title }}{% endblock %}
+{% block body_class %}{% if can_bid %}has-bid-bar{% endif %}{% endblock %}
+{% block back %}{% url 'auction_list' as list_url %}{% include "partials/back.html" with url=list_url %}{% endblock %}
+{% block page_title %}<span class="hide-desktop">{% translate "Auction details" %}</span><span class="hide-phone">{{ item.title }}</span>{% endblock %}
+{% block crumbs %}<a href="{% url 'auction_list' %}">{% translate "Auctions" %}</a><span aria-hidden="true">/</span><a href="{% url 'auction_list' %}?category={{ item.category.pk }}">{{ item.category.display_name }}</a>{% endblock %}
+
+{% block content %}
+{% if not user.is_authenticated %}
+  <nav class="small muted" style="margin-bottom:12px" aria-label="{% translate 'Breadcrumb' %}">
+    <a href="{% url 'auction_list' %}">{% translate "Auctions" %}</a> / <a href="{% url 'auction_list' %}?category={{ item.category.pk }}">{{ item.category.display_name }}</a>
+  </nav>
+{% endif %}
+<div class="item-layout" id="auction-live" data-status-url="{% url 'auction_status' item.pk %}" data-status="{{ item.display_status }}">
+
+  {# --- Gallery --------------------------------------------------------- #}
+  <div class="gallery item-gallery">
+    {% with images=item.images.all %}
+      <div class="gallery-track" tabindex="0" aria-roledescription="{% translate 'carousel' %}" aria-label="{% translate 'Photos' %}">
+        {% for image in images %}
+          <figure><img src="{{ image.image.url }}" alt="{{ item.title }} — {% blocktranslate with n=forloop.counter %}photo {{ n }}{% endblocktranslate %}" {% if not forloop.first %}loading="lazy"{% endif %}></figure>
+        {% empty %}
+          <figure class="d-flex align-items-center justify-content-center muted">{% include "partials/icon.html" with name="image" cls="ic-lg" %}</figure>
+        {% endfor %}
+      </div>
+      {% if images|length > 1 %}
+        <div class="gallery-dots" role="group" aria-label="{% translate 'Photos' %}">
+          {% for image in images %}<button type="button" class="{% if forloop.first %}on{% endif %}" aria-label="{% blocktranslate with n=forloop.counter %}Show photo {{ n }}{% endblocktranslate %}"></button>{% endfor %}
+        </div>
+        <div class="gallery-thumbs hide-phone">
+          {% for image in images %}<button type="button" class="{% if forloop.first %}on{% endif %}" aria-label="{% blocktranslate with n=forloop.counter %}Show photo {{ n }}{% endblocktranslate %}"><img src="{{ image.image.url }}" alt="" loading="lazy"></button>{% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  {# --- Summary + bid card (sticky on desktop) ------------------------------ #}
+  <aside class="item-side" id="bid">
+    <div class="card stack" style="gap:14px">
+      <div class="between">
+        <span class="pill {% if item.display_status == 'active' %}pill-success pill-live{% elif item.display_status == 'scheduled' %}pill-info{% elif item.display_status == 'ending' %}pill-warning{% elif item.display_status == 'removed' %}pill-danger{% endif %}">
+          {% if item.display_status == 'active' %}<span class="dot"></span>{% endif %}<span data-field="status_label">{{ status_label }}</span>
+        </span>
+        {% if user.is_authenticated and not user.is_admin and not is_owner and item.status != 'removed' %}
+          <form method="post" action="{% url 'toggle_watchlist' item.pk %}" data-watch>
+            {% csrf_token %}
+            <button type="submit" class="btn btn-ghost btn-sm heart-btn{% if is_watching %} on{% endif %}" aria-pressed="{{ is_watching|yesno:'true,false' }}">
+              {% include "partials/icon.html" with name="heart" cls="ic-sm" %}
+              <span data-watch-label data-on="{% translate 'Watching' %}" data-off="{% translate 'Watch' %}">{% if is_watching %}{% translate "Watching" %}{% else %}{% translate "Watch" %}{% endif %}</span>
+            </button>
+          </form>
+        {% endif %}
+      </div>
+
+      <div>
+        <h2 style="font-size:22px">{{ item.title }}</h2>
+        <div class="row-x small muted" style="gap:6px;margin-top:4px">
+          <svg class="ic ic-xs" viewBox="0 0 24 24" aria-hidden="true">{{ category_icon|safe }}</svg>{{ item.category.display_name }}
+        </div>
+      </div>
+
+      <div>
+        <div class="small muted" data-field="price_label">{{ json.price_label }}</div>
+        <div class="price-big" data-field="highest_bid_display">{% money current_price %}</div>
+        <div class="row-x small muted" style="gap:8px;flex-wrap:wrap;margin-top:6px">
+          <span data-field="bid_count_display">{% blocktranslate count counter=bid_count %}{{ counter }} bid{% plural %}{{ counter }} bids{% endblocktranslate %}</span>
+          <span class="pill pill-success" data-you-highest {% if not you_are_highest %}hidden{% endif %}>{% include "partials/icon.html" with name="check" cls="ic-xs" %} {% translate "You are the highest bidder" %}</span>
+        </div>
+      </div>
+
+      {% if item.display_status == 'active' %}
+        <div class="notice">
+          {% include "partials/icon.html" with name="clock" cls="ic-sm" %}
+          <div class="grow between"><span>{% translate "Ends in" %}</span>
+            <span class="cd" data-countdown="{{ item.end_time|date:'U' }}" data-expired="{% translate 'Ended' %}">{{ item.end_time|countdown }}</span></div>
+        </div>
+      {% elif item.display_status == 'scheduled' %}
+        <div class="notice info">
+          {% include "partials/icon.html" with name="calendar" cls="ic-sm" %}
+          <div class="grow between"><span>{% translate "Starts in" %}</span>
+            <span class="cd" data-countdown="{{ item.start_time|date:'U' }}" data-reload>{{ item.start_time|countdown }}</span></div>
+        </div>
+      {% endif %}
+
+      {# Bid area: only on live auctions the viewer may bid on (bug 2). #}
+      {% if can_bid %}
+        <div class="hide-phone" data-open-only>{% include "partials/bid_form.html" with suffix="" %}</div>
+        <p class="notice" data-closed-note hidden>{% translate "Bidding has closed." %}</p>
+      {% elif item.is_open %}
+        {% if not user.is_authenticated %}
+          <a class="btn btn-block" href="{% url 'login' %}?next={{ request.path|urlencode }}">{% include "partials/icon.html" with name="log-in" cls="ic-sm flip" %} {% translate "Log in to place a bid" %}</a>
+        {% elif is_owner %}
+          <p class="notice">{% include "partials/icon.html" with name="info" cls="ic-sm" %}{% translate "This is your listing. You cannot bid on your own item." %}</p>
+        {% elif user.is_admin %}
+          <p class="notice">{% include "partials/icon.html" with name="shield" cls="ic-sm" %}{% translate "Administrators cannot place bids." %}</p>
+        {% endif %}
+      {% elif item.display_status == 'scheduled' %}
+        <p class="notice">{% include "partials/icon.html" with name="info" cls="ic-sm" %}{% translate "Bidding opens when the auction starts." %}</p>
+      {% elif item.status == 'closed' %}
+        <div class="notice {% if you_won %}success{% else %}info{% endif %}">
+          {% include "partials/icon.html" with name="trophy" cls="ic-sm" %}
+          <div>
+            <b>{% if you_won %}{% translate "Congratulations! You won this auction." %}{% elif is_owner %}{% translate "Your item has been sold." %}{% else %}{% translate "This auction has closed." %}{% endif %}</b>
+            <div>{% translate "Winner" %}: <b>{{ winner_name }}</b> · {% translate "Final price" %}: <b class="nowrap">{% money item.final_price %}</b></div>
+            {% if winner_phone %}
+              <div style="margin-top:8px">{% translate "Contact the winner" %}:
+                <a class="nowrap" href="tel:{{ winner_phone }}" dir="ltr"><b>{{ winner_phone }}</b></a></div>
+            {% endif %}
+          </div>
+        </div>
+      {% elif item.status == 'no_winner' %}
+        <div class="notice">{% include "partials/icon.html" with name="info" cls="ic-sm" %}<div><b>{% translate "No winner" %}</b><div>{% translate "This auction ended without any bids, so there is no winner." %}</div></div></div>
+      {% elif item.status == 'removed' %}
+        <p class="notice warning">{% include "partials/icon.html" with name="alert" cls="ic-sm" %}{% translate "This listing was removed by an administrator." %}</p>
+      {% else %}
+        <p class="notice">{% include "partials/icon.html" with name="clock" cls="ic-sm" %}{% translate "Bidding has closed. The result will appear here in a moment." %}</p>
+      {% endif %}
+
+      {% if can_edit %}
+        <a class="btn btn-outline btn-block" href="{% url 'edit_auction' item.pk %}">{% include "partials/icon.html" with name="edit" cls="ic-sm" %} {% translate "Edit listing" %}</a>
+      {% endif %}
+      {% if user.is_authenticated and user.is_admin and item.status != 'removed' %}
+        <button type="button" class="btn btn-danger-outline btn-block" data-open="remove-confirm">{% include "partials/icon.html" with name="trash" cls="ic-sm" %} {% translate "Remove listing" %}</button>
+      {% endif %}
+    </div>
+
+    <div class="card row-x">
+      <span class="icon-box">{% include "partials/icon.html" with name="store" %}</span>
+      <div class="grow"><div class="small muted">{% translate "Seller" %}</div><b>{{ item.seller.username }}</b></div>
+      {% if user.is_authenticated and not user.is_admin and not is_owner and item.status != 'removed' %}
+        <button type="button" class="link-btn" style="color:var(--mz-muted)" data-open="report-sheet">{% include "partials/icon.html" with name="flag" cls="ic-xs" %} {% translate "Report" %}</button>
+      {% endif %}
+    </div>
+  </aside>
+
+  {# --- Description, details, bid history ------------------------------- #}
+  <div class="stack item-info">
+    <section class="card">
+      <h2 class="card-title" style="margin-bottom:10px">{% translate "Description" %}</h2>
+      <div class="description">{{ item.description|linebreaks }}</div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title" style="margin-bottom:12px">{% translate "Details" %}</h2>
+      <dl class="kv">
+        {% if highest_bid is not None %}<dt>{% translate "Starting price" %}</dt><dd class="nowrap">{% money item.starting_price %}</dd>{% endif %}
+        <dt>{% translate "Minimum increment" %}</dt><dd class="nowrap">{% money item.min_increment %}</dd>
+        <dt>{% translate "Opens" %}</dt><dd class="nowrap">{{ item.start_time|when }}</dd>
+        <dt>{% translate "Closes" %}</dt><dd class="nowrap">{{ item.end_time|when }}</dd>
+        <dt>{% translate "Category" %}</dt><dd>{{ item.category.display_name }}</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2 class="card-title">{% translate "Bid history" %}</h2><span class="small muted" data-field="bid_count_display">{% blocktranslate count counter=bid_count %}{{ counter }} bid{% plural %}{{ counter }} bids{% endblocktranslate %}</span></div>
+      <p class="muted small" data-empty-bids {% if bids %}hidden{% endif %}>{% translate "No bids yet. Be the first to bid." %}</p>
+      <ol class="timeline" id="bid-list">
+        {% for bid in json.bids %}
+          <li class="{% if bid.is_you %}you{% endif %}">
+            <span class="dot"></span>
+            <div class="grow">
+              <div class="between"><span class="who">{{ bid.bidder }}</span><span class="amt">{{ bid.amount_display }}</span></div>
+              <time>{{ bid.time }}</time>
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  </div>
+</div>
+
+{# Phone: fixed bottom bar + bid sheet #}
+{% if can_bid %}
+  <div class="bid-bar" data-bid-bar>
+    <div class="grow"><small data-field="price_label">{{ json.price_label }}</small><b data-field="highest_bid_display">{% money current_price %}</b></div>
+    <button type="button" class="btn" data-open="bid-sheet">{% translate "Place bid" %}</button>
+  </div>
+  <div class="overlay" id="bid-sheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="bid-sheet-title">
+      <div class="sheet-head">
+        <h2 id="bid-sheet-title">{% translate "Place bid" %}</h2>
+        <button type="button" class="icon-btn" data-close aria-label="{% translate 'Close' %}">{% include "partials/icon.html" with name="x" %}</button>
+      </div>
+      <div class="notice info between"><span data-field="price_label">{{ json.price_label }}</span><b data-field="highest_bid_display">{% money current_price %}</b></div>
+      {% include "partials/bid_form.html" with suffix="-sheet" %}
+    </div>
+  </div>
+{% endif %}
+
+{# Report sheet / modal (replaces the old <details>) #}
+{% if user.is_authenticated and not user.is_admin and not is_owner and item.status != 'removed' %}
+  <div class="overlay" id="report-sheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="report-title">
+      <div class="sheet-head">
+        <h2 id="report-title">{% translate "Report this listing" %}</h2>
+        <button type="button" class="icon-btn" data-close aria-label="{% translate 'Close' %}">{% include "partials/icon.html" with name="x" %}</button>
+      </div>
+      <p class="muted small">{% translate "Tell the administrators what is wrong. They will review the listing." %}</p>
+      <form method="post" action="{% url 'report_listing' item.pk %}" class="stack" data-ajax="reset">
+        {% csrf_token %}
+        <div class="field">
+          <label for="report-reason">{{ report_form.reason.label }}</label>
+          <textarea id="report-reason" name="reason" maxlength="500" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-danger btn-block">{% include "partials/icon.html" with name="flag" cls="ic-sm" %} {% translate "Send report" %}</button>
+        <button type="button" class="btn btn-outline btn-block" data-close>{% translate "Cancel" %}</button>
+      </form>
+    </div>
+  </div>
+{% endif %}
+
+{% if user.is_authenticated and user.is_admin and item.status != 'removed' %}
+  {% url 'remove_listing' item.pk as remove_url %}
+  {% translate "Remove listing" as t %}{% translate "Remove this listing? It will be hidden from everyone and will not get a winner." as x %}{% translate "Remove" as l %}
+  {% include "partials/confirm.html" with id="remove-confirm" icon="trash" title=t text=x action=remove_url next=request.path confirm_label=l danger=True %}
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/auction.js' %}?v=2"></script>
+{% endblock %}

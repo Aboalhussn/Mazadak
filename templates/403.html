@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Access denied" %}{% endblock %}
+{% block page_title %}{% translate "Access denied" %}{% endblock %}
+
+{% block content %}
+<div class="error-page">
+  {% translate "Access denied" as t %}
+  {% translate "Your account does not have permission to do this." as x %}
+  {% translate "Back to live auctions" as l %}
+  {% url 'home' as home_url %}
+  <p class="error-code" style="text-align:center">403</p>
+  {% include "partials/empty.html" with icon="lock" title=t text=x url=home_url label=l %}
+</div>
+{% endblock %}

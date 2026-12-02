@@ -1,0 +1,401 @@
+{% extends "base.html" %}
+{% load i18n l10n static money %}
+
+{% block title %}{% translate "Dashboard" %}{% endblock %}
+{% block page_title %}{% translate "Dashboard" %}{% endblock %}
+{% block crumbs %}<span>{% translate "Dashboard" %}</span>{% endblock %}
+
+{% block content %}
+{% if category_icons %}{{ category_icons|json_script:"category-icons" }}{% endif %}
+<div class="stack" style="gap:18px">
+
+  {# Greeting #}
+  <div class="greeting">
+    <span class="avatar" aria-hidden="true">{{ nav_initials }}</span>
+    <div class="grow">
+      <h2>{% blocktranslate with name=nav_name %}Hi, {{ name }}!{% endblocktranslate %}</h2>
+      <p>{% if user.is_admin %}{% translate "Here is the platform at a glance." %}{% elif user.is_seller %}{% translate "Here is how your sales are doing." %}{% else %}{% translate "Ready to bid today?" %}{% endif %}</p>
+    </div>
+  </div>
+
+  {# Hero card #}
+  <div class="hero-card">
+    {% if user.is_admin %}
+      <div class="hero-label">{% translate "Total users" %}</div>
+      <div class="hero-value">{{ admin_stats.total }}</div>
+      <div class="hero-split">
+        <div><b>{{ admin_stats.live_auctions }}</b><span>{% translate "Live auctions" %}</span></div>
+        <div><b>{{ admin_stats.bids }}</b><span>{% translate "Bids" %}</span></div>
+        <div><b>{{ admin_stats.open_reports }}</b><span>{% translate "Open reports" %}</span></div>
+      </div>
+    {% elif user.is_seller %}
+      <div class="hero-label">{% translate "Total sales" %}</div>
+      <div class="hero-value">{% money seller_stats.total_sales %}</div>
+      <div class="hero-split">
+        <div><b>{{ seller_stats.items_sold }}</b><span>{% translate "Items sold" %}</span></div>
+        <div><b>{{ seller_stats.current_listings }}</b><span>{% translate "Active listings" %}</span></div>
+      </div>
+    {% else %}
+      <div class="hero-label">{% translate "Auctions you are bidding on" %}</div>
+      <div class="hero-value">{{ buyer_stats.active_bids }}</div>
+      <div class="hero-split">
+        <div><b>{{ buyer_stats.won }}</b><span>{% translate "Won" %}</span></div>
+        <div><b>{{ buyer_stats.watching }}</b><span>{% translate "Watching" %}</span></div>
+      </div>
+    {% endif %}
+  </div>
+
+  <div hidden data-tabs data-hash>
+    {% for name in section_names %}<button type="button" data-tab="{{ name }}"></button>{% endfor %}
+  </div>
+
+  <div class="tab-panels">
+
+    {# ===================== Overview ===================== #}
+    <section id="panel-overview" role="tabpanel" data-panel="overview" aria-label="{% translate 'Overview' %}">
+      {% if user.is_admin %}
+        {% if overdue_count %}
+          <div class="notice warning">{% include "partials/icon.html" with name="alert" cls="ic-sm" %}<div>{% blocktranslate count counter=overdue_count %}{{ counter }} auction has passed its closing time but is not closed yet. Check that the close_auctions task is running.{% plural %}{{ counter }} auctions have passed their closing time but are not closed yet. Check that the close_auctions task is running.{% endblocktranslate %}</div></div>
+        {% endif %}
+        <div class="stat-grid six">
+          {% include "partials/stat.html" with icon="users" value=admin_stats.total label=_("Total users") %}
+          {% include "partials/stat.html" with icon="bag" value=admin_stats.buyers label=_("Buyers") %}
+          {% include "partials/stat.html" with icon="store" value=admin_stats.sellers label=_("Sellers") tone="warning" %}
+          {% include "partials/stat.html" with icon="user-x" value=admin_stats.disabled label=_("Disabled accounts") tone="danger" %}
+          {% include "partials/stat.html" with icon="gavel" value=admin_stats.live_auctions label=_("Live auctions") tone="success" %}
+          {% include "partials/stat.html" with icon="flag" value=admin_stats.open_reports label=_("Open reports") tone="danger" %}
+        </div>
+        <div class="card">
+          <div class="card-head"><h2 class="card-title">{% translate "New users per month" %}</h2></div>
+          <div class="bars" role="img" aria-label="{% translate 'New users per month' %}">
+            {% for month in user_growth %}
+              <div class="col"><span class="num"><b>{{ month.count }}</b></span><div class="bar" style="height:{{ month.height|unlocalize }}%"></div><span>{{ month.label }}</span></div>
+            {% endfor %}
+          </div>
+        </div>
+      {% else %}
+        <div class="stat-grid">
+          {% if seller_stats %}
+            {% money seller_stats.total_sales as sales %}
+            {% include "partials/stat.html" with icon="coins" value=sales label=_("Total sales") tone="success" %}
+            {% include "partials/stat.html" with icon="package" value=seller_stats.items_sold label=_("Items sold") %}
+            {% include "partials/stat.html" with icon="layers" value=seller_stats.current_listings label=_("Active listings") tone="warning" %}
+            {% include "partials/stat.html" with icon="gavel" value=buyer_stats.active_bids label=_("Auctions I'm bidding on") %}
+          {% else %}
+            {% include "partials/stat.html" with icon="gavel" value=buyer_stats.active_bids label=_("Bidding") %}
+            {% include "partials/stat.html" with icon="trophy" value=buyer_stats.won label=_("Won") tone="success" %}
+            {% include "partials/stat.html" with icon="x" value=buyer_stats.lost label=_("Lost") tone="danger" %}
+            {% include "partials/stat.html" with icon="heart" value=buyer_stats.watching label=_("Watching") tone="warning" %}
+          {% endif %}
+        </div>
+        {% if not bids_page.object_list and not seller_stats %}
+          {% translate "You have not placed any bids yet." as t %}{% translate "Find something you like and place your first bid." as x %}{% translate "Browse auctions" as l %}
+          {% url 'auction_list' as list_url %}
+          {% include "partials/empty.html" with icon="gavel" title=t text=x url=list_url label=l %}
+        {% endif %}
+        {% if ending_soon %}
+          <div>
+            <div class="section-head"><h2 class="section-title">{% translate "Ending soon" %}</h2><a class="link-btn" href="{% url 'auction_list' %}">{% translate "View all" %}</a></div>
+            <div class="h-scroll">
+              {% for item in ending_soon %}{% include "partials/auction_card.html" with mini=True %}{% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      {% endif %}
+
+      <div class="card settings-card">
+        {% for row in section_rows %}
+          <a class="set-row" href="#{{ row.id }}">
+            <span class="icon-box{% if row.tone %} {{ row.tone }}{% endif %}">{% include "partials/icon.html" with name=row.icon cls="ic-sm" %}</span>
+            <span class="grow"><b>{{ row.title }}</b>{% if row.sub %}<span>{{ row.sub }}</span>{% endif %}</span>
+            {% if row.badge %}<span class="pill pill-warning">{{ row.badge }}</span>{% endif %}
+            {% include "partials/icon.html" with name="chevron-right" cls="ic-sm chev flip" %}
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if user.is_admin %}
+      {# ===================== Users ===================== #}
+      <section id="panel-users" role="tabpanel" data-panel="users" aria-label="{% translate 'Users' %}">
+        {% include "partials/section_back.html" %}
+        <div class="card stack" data-live-search data-url="{% url 'admin_users' %}" data-page-param="page"
+             data-page="{{ users_result.page.number }}" data-num-pages="{{ users_result.page.paginator.num_pages }}">
+          <div class="between"><h2 class="card-title">{% translate "User management" %}</h2><span class="small muted"><b data-total>{{ users_result.page.paginator.count }}</b> {% translate "results" %}</span></div>
+          <div class="seg" data-quick role="group" aria-label="{% translate 'Show' %}">
+            <button type="button" data-role="">{% translate "All" %} <span class="seg-count" data-count="all">{{ users_result.counts.all }}</span></button>
+            <button type="button" data-role="buyer">{% translate "Buyers" %} <span class="seg-count" data-count="buyer">{{ users_result.counts.buyer }}</span></button>
+            <button type="button" data-role="seller">{% translate "Sellers" %} <span class="seg-count" data-count="seller">{{ users_result.counts.seller }}</span></button>
+          </div>
+          <form method="get" action="#users" class="filter-row" data-search-form role="search">
+            <div class="field">
+              <label for="u-q">{% translate "Search" %}</label>
+              <div class="input-wrap">{% include "partials/icon.html" with name="search" cls="ic-sm" %}<input type="search" id="u-q" name="q" class="input" data-filter value="{{ users_result.filters.q }}" placeholder="{% translate 'Name, username, email or phone' %}"></div>
+            </div>
+            <div class="field">
+              <label for="u-role">{% translate "Role" %}</label>
+              <select id="u-role" name="role" data-filter>
+                <option value="">{% translate "All" %}</option>
+                <option value="buyer" data-icon="bag"{% if users_result.filters.role == 'buyer' %} selected{% endif %}>{% translate "Buyer" %}</option>
+                <option value="seller" data-icon="store"{% if users_result.filters.role == 'seller' %} selected{% endif %}>{% translate "Seller" %}</option>
+                <option value="admin" data-icon="shield"{% if users_result.filters.role == 'admin' %} selected{% endif %}>{% translate "Administrator" %}</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="u-status">{% translate "Status" %}</label>
+              <select id="u-status" name="status" data-filter>
+                <option value="">{% translate "All" %}</option>
+                <option value="active" data-icon="user-check"{% if users_result.filters.status == 'active' %} selected{% endif %}>{% translate "Active" %}</option>
+                <option value="disabled" data-icon="user-x"{% if users_result.filters.status == 'disabled' %} selected{% endif %}>{% translate "Disabled" %}</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="u-sort">{% translate "Sort by" %}</label>
+              <select id="u-sort" name="sort" data-filter data-default="newest">
+                <option value="newest"{% if users_result.filters.sort == 'newest' %} selected{% endif %}>{% translate "Newest" %}</option>
+                <option value="oldest"{% if users_result.filters.sort == 'oldest' %} selected{% endif %}>{% translate "Oldest" %}</option>
+                <option value="name"{% if users_result.filters.sort == 'name' %} selected{% endif %}>{% translate "Name" %}</option>
+                <option value="bids"{% if users_result.filters.sort == 'bids' %} selected{% endif %}>{% translate "Most bids" %}</option>
+                <option value="listings"{% if users_result.filters.sort == 'listings' %} selected{% endif %}>{% translate "Most listings" %}</option>
+              </select>
+            </div>
+            <button type="submit" class="btn no-js-only">{% translate "Search" %}</button>
+          </form>
+          <div data-results>{% include "partials/user_rows.html" %}</div>
+          <nav class="pager" data-pager aria-label="{% translate 'Pages' %}"></nav>
+          <button type="button" class="btn btn-outline btn-block" data-more hidden>{% translate "Load more" %}</button>
+        </div>
+      </section>
+
+      {# ===================== Listings ===================== #}
+      <section id="panel-listings" role="tabpanel" data-panel="listings" aria-label="{% translate 'Listings' %}">
+        {% include "partials/section_back.html" %}
+        <div class="card stack" data-live-search data-url="{% url 'admin_listings' %}" data-page-param="lpage"
+             data-page="{{ listings_result.page.number }}" data-num-pages="{{ listings_result.page.paginator.num_pages }}">
+          <div class="between"><h2 class="card-title">{% translate "Listing moderation" %}</h2><span class="small muted"><b data-total>{{ listings_result.page.paginator.count }}</b> {% translate "results" %}</span></div>
+          <form method="get" action="#listings" class="filter-row three" data-search-form role="search">
+            <div class="field">
+              <label for="l-q">{% translate "Search" %}</label>
+              <div class="input-wrap">{% include "partials/icon.html" with name="search" cls="ic-sm" %}<input type="search" id="l-q" name="lq" class="input" data-filter value="{{ listings_result.filters.lq }}" placeholder="{% translate 'Title or seller' %}"></div>
+            </div>
+            <div class="field">
+              <label for="l-cat">{% translate "Category" %}</label>
+              <select id="l-cat" name="category" data-filter data-icons-from="category-icons">
+                <option value="">{% translate "All categories" %}</option>
+                {% for c in categories %}<option value="{{ c.pk }}"{% if listings_result.filters.category == c.pk|stringformat:'s' %} selected{% endif %}>{{ c.display_name }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="field">
+              <label for="l-status">{% translate "Status" %}</label>
+              <select id="l-status" name="lstatus" data-filter>
+                <option value="">{% translate "All" %}</option>
+                <option value="live"{% if listings_result.filters.lstatus == 'live' %} selected{% endif %}>{% translate "Live" %}</option>
+                <option value="upcoming"{% if listings_result.filters.lstatus == 'upcoming' %} selected{% endif %}>{% translate "Upcoming" %}</option>
+                <option value="ended"{% if listings_result.filters.lstatus == 'ended' %} selected{% endif %}>{% translate "Ended" %}</option>
+                <option value="removed"{% if listings_result.filters.lstatus == 'removed' %} selected{% endif %}>{% translate "Removed" %}</option>
+              </select>
+            </div>
+            <button type="submit" class="btn no-js-only">{% translate "Search" %}</button>
+          </form>
+          <div data-results>{% include "partials/listing_rows.html" %}</div>
+          <nav class="pager" data-pager aria-label="{% translate 'Pages' %}"></nav>
+          <button type="button" class="btn btn-outline btn-block" data-more hidden>{% translate "Load more" %}</button>
+        </div>
+      </section>
+
+      {# ===================== Reports ===================== #}
+      <section id="panel-reports" role="tabpanel" data-panel="reports" aria-label="{% translate 'Reports' %}">
+        {% include "partials/section_back.html" %}
+        {% include "partials/notifications.html" with notes=reports reports_only=True %}
+      </section>
+
+      {# ===================== Exchange rate ===================== #}
+      <section id="panel-exchange-rate" role="tabpanel" data-panel="exchange-rate" aria-label="{% translate 'Exchange rate' %}">
+        {% include "partials/section_back.html" %}
+        <div class="card stack" style="max-width:560px">
+          <div class="row-x">
+            <span class="icon-box">{% include "partials/icon.html" with name="coins" %}</span>
+            <div class="grow">
+              <div class="small muted">{% translate "Current rate" %}</div>
+              <div class="rate-value">1 USD = <span data-rate-value>{{ rate.rate.normalize }}</span> IQD</div>
+            </div>
+          </div>
+          {% if rate.updated_by %}<p class="small muted">{% blocktranslate with name=rate.updated_by.username when=rate.updated_at|when %}Last changed by {{ name }} on {{ when }}.{% endblocktranslate %}</p>{% endif %}
+          <form method="post" action="{% url 'update_exchange_rate' %}" class="stack" data-ajax data-rate-form novalidate>
+            {% csrf_token %}
+            <div class="field">
+              <label for="{{ rate_form.rate.id_for_label }}">{{ rate_form.rate.label }}</label>
+              <div class="input-wrap">{% include "partials/icon.html" with name="coins" cls="ic-sm" %}<input type="number" name="rate" id="{{ rate_form.rate.id_for_label }}" class="input" step="0.0001" min="0.0001" inputmode="decimal" value="{{ rate.rate.normalize|unlocalize }}" required></div>
+            </div>
+            <button type="submit" class="btn btn-block">{% translate "Update rate" %}</button>
+          </form>
+          <p class="small muted">{% translate "Prices are stored in US dollars, so changing the rate only changes how amounts are shown to IQD users." %}</p>
+        </div>
+      </section>
+
+    {% else %}
+      {% if seller_stats %}
+        {# ===================== My listings (seller) ===================== #}
+        <section id="panel-listings" role="tabpanel" data-panel="listings" aria-label="{% translate 'My listings' %}">
+        {% include "partials/section_back.html" %}
+          {% if listings %}
+            <div class="admin-cards">
+              {% for item in listings %}
+                <a class="card row-card" href="{% url 'item_detail' item.pk %}" style="color:inherit">
+                  <span class="thumb-sm">{% with cover=item.cover_image %}{% if cover %}<img src="{{ cover.image.url }}" alt="" loading="lazy">{% endif %}{% endwith %}</span>
+                  <div class="grow">
+                    <b>{{ item.title }}</b>
+                    <span class="small muted">{% blocktranslate count counter=item.bid_count %}{{ counter }} bid{% plural %}{{ counter }} bids{% endblocktranslate %} · {% blocktranslate count counter=item.bidder_count %}{{ counter }} bidder{% plural %}{{ counter }} bidders{% endblocktranslate %}</span>
+                    <div style="margin-top:6px">{% include "partials/status_pill.html" %}</div>
+                  </div>
+                  <div class="end"><b class="num">{% if item.last_bid %}{% money item.last_bid %}{% else %}{% money item.starting_price %}{% endif %}</b><span class="small muted">{% if item.last_bid %}{% translate "Last bid" %}{% else %}{% translate "Start price" %}{% endif %}</span></div>
+                </a>
+              {% endfor %}
+            </div>
+            <div class="admin-table table-wrap">
+              <table class="data-table">
+                <thead><tr><th scope="col">{% translate "Status" %}</th><th scope="col">{% translate "Name" %}</th><th scope="col">{% translate "Bidders" %}</th><th scope="col">{% translate "Bids" %}</th><th scope="col">{% translate "Start price" %}</th><th scope="col">{% translate "Last bid" %}</th><th scope="col">{% translate "Start date" %}</th><th scope="col">{% translate "End date" %}</th><th scope="col"><span class="sr-only">{% translate "Action" %}</span></th></tr></thead>
+                <tbody>
+                  {% for item in listings %}
+                    <tr>
+                      <td>{% include "partials/status_pill.html" %}</td>
+                      <td><a href="{% url 'item_detail' item.pk %}">{{ item.title }}</a></td>
+                      <td class="num">{{ item.bidder_count }}</td>
+                      <td class="num">{{ item.bid_count }}</td>
+                      <td class="nowrap">{% money item.starting_price %}</td>
+                      <td class="nowrap"><b>{% if item.last_bid %}{% money item.last_bid %}{% else %}—{% endif %}</b></td>
+                      <td class="nowrap muted">{{ item.start_time|when }}</td>
+                      <td class="nowrap muted">{{ item.end_time|when }}</td>
+                      <td>{% if item.is_live_status and not item.has_ended %}<a class="icon-btn" href="{% url 'edit_auction' item.pk %}" aria-label="{% translate 'Edit listing' %}: {{ item.title }}">{% include "partials/icon.html" with name="edit" cls="ic-sm" %}</a>{% else %}<a class="icon-btn" href="{% url 'results' %}" aria-label="{% translate 'Results' %}">{% include "partials/icon.html" with name="trophy" cls="ic-sm" %}</a>{% endif %}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            {% translate "You have not listed any items yet." as t %}{% translate "Publish your first listing in four short steps." as x %}{% translate "Create your first listing" as l %}
+            {% url 'create_auction' as create_url %}
+            {% include "partials/empty.html" with icon="package" title=t text=x url=create_url label=l %}
+          {% endif %}
+        </section>
+      {% endif %}
+
+      {# ===================== My bids ===================== #}
+      <section id="panel-bids" role="tabpanel" data-panel="bids" aria-label="{% translate 'My bids' %}">
+        {% include "partials/section_back.html" %}
+        {% if bids_page.object_list %}
+          {% include "partials/my_bids.html" %}
+        {% else %}
+          {% translate "You have not placed any bids yet." as t %}{% translate "Find something you like and place your first bid." as x %}{% translate "Browse auctions" as l %}
+          {% url 'auction_list' as list_url %}
+          {% include "partials/empty.html" with icon="tag" title=t text=x url=list_url label=l %}
+          {% if ending_soon %}
+            <div class="section-head"><h2 class="section-title">{% translate "Ending soon" %}</h2></div>
+            <div class="h-scroll">{% for item in ending_soon %}{% include "partials/auction_card.html" with mini=True %}{% endfor %}</div>
+          {% endif %}
+        {% endif %}
+      </section>
+
+      {# ===================== Won ===================== #}
+      <section id="panel-won" role="tabpanel" data-panel="won" aria-label="{% translate 'Won auctions' %}">
+        {% include "partials/section_back.html" %}
+        {% if won_items %}
+          <div class="list-cards">
+            {% for item in won_items %}
+              <a class="card row-card" href="{% url 'item_detail' item.pk %}" style="color:inherit">
+                <span class="icon-box success sm">{% include "partials/icon.html" with name="trophy" cls="ic-sm" %}</span>
+                <div class="grow"><b>{{ item.title }}</b><span class="small muted nowrap">{{ item.end_time|when }}</span></div>
+                <div class="end"><b class="num">{% money item.final_price %}</b><span class="pill pill-success">{% translate "Won" %}</span></div>
+              </a>
+            {% endfor %}
+          </div>
+          <a class="btn btn-ghost btn-block" href="{% url 'results' %}">{% translate "All results" %}</a>
+        {% else %}
+          {% translate "You have not won an auction yet." as t %}{% translate "Auctions you win will appear here with their final price." as x %}{% translate "Browse auctions" as l %}
+          {% url 'auction_list' as list_url %}
+          {% include "partials/empty.html" with icon="trophy" title=t text=x url=list_url label=l %}
+        {% endif %}
+      </section>
+
+      {# ===================== Watchlist ===================== #}
+      <section id="panel-watchlist" role="tabpanel" data-panel="watchlist" aria-label="{% translate 'Watchlist' %}">
+        {% include "partials/section_back.html" %}
+        {% if watchlist %}
+          <div class="list-cards">
+            {% for entry in watchlist %}
+              <div class="card row-card">
+                <span class="thumb-sm">{% with cover=entry.item.cover_image %}{% if cover %}<img src="{{ cover.image.url }}" alt="" loading="lazy">{% endif %}{% endwith %}</span>
+                <div class="grow">
+                  <b><a href="{% url 'item_detail' entry.item_id %}" style="color:inherit">{{ entry.item.title }}</a></b>
+                  <span class="small muted row-x" style="gap:6px">
+                    <b class="num" style="color:var(--mz-accent)">{% money entry.current_price %}</b> ·
+                    {% if entry.item.is_open %}<span class="cd" data-countdown="{{ entry.item.end_time|date:'U' }}">{{ entry.item.end_time|countdown }}</span>
+                    {% elif entry.item.display_status == 'scheduled' %}{% translate "Starts in" %} <span class="cd" data-countdown="{{ entry.item.start_time|date:'U' }}">{{ entry.item.start_time|countdown }}</span>
+                    {% else %}{% translate "Ended" %}{% endif %}
+                  </span>
+                </div>
+                <form method="post" action="{% url 'toggle_watchlist' entry.item_id %}" data-watch="remove-card">
+                  {% csrf_token %}
+                  <input type="hidden" name="next" value="{% url 'dashboard' %}#watchlist">
+                  <button type="submit" class="icon-btn heart-btn on" aria-pressed="true" aria-label="{% translate 'Remove from watchlist' %}: {{ entry.item.title }}">{% include "partials/icon.html" with name="heart" cls="ic-sm" %}</button>
+                </form>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          {% translate "Your watchlist is empty." as t %}{% translate "Tap the heart on an auction to follow it here." as x %}{% translate "Browse auctions" as l %}
+          {% url 'auction_list' as list_url %}
+          {% include "partials/empty.html" with icon="heart" title=t text=x url=list_url label=l %}
+        {% endif %}
+      </section>
+    {% endif %}
+
+    {# ===================== Notifications ===================== #}
+    <section id="panel-notifications" role="tabpanel" data-panel="notifications" aria-label="{% translate 'Notifications' %}">
+        {% include "partials/section_back.html" %}
+      {% include "partials/notifications.html" with notes=notifications %}
+    </section>
+  </div>
+</div>
+
+{% if user.is_admin %}
+  {# Confirmation modal used by enable/disable and remove (admin-users.js fills it in). #}
+  <div class="overlay" id="admin-confirm" hidden>
+    <div class="sheet confirm" role="alertdialog" aria-modal="true" aria-labelledby="admin-confirm-title">
+      <span class="icon-box danger">{% include "partials/icon.html" with name="alert" cls="ic-lg" %}</span>
+      <h2 id="admin-confirm-title"></h2>
+      <p class="muted" data-confirm-text></p>
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-block" data-confirm-ok></button>
+        <button type="button" class="btn btn-outline btn-block" data-close>{% translate "Cancel" %}</button>
+      </div>
+    </div>
+  </div>
+  {# User details sheet #}
+  <div class="overlay" id="user-details" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="user-details-title">
+      <div class="sheet-head">
+        <h2 id="user-details-title">{% translate "User details" %}</h2>
+        <button type="button" class="icon-btn" data-close aria-label="{% translate 'Close' %}">{% include "partials/icon.html" with name="x" %}</button>
+      </div>
+      <div class="profile-card">
+        <span class="avatar lg" data-d="initials" aria-hidden="true"></span>
+        <div class="grow"><h2 data-d="name"></h2><div class="muted" data-d="username"></div><span class="pill" data-d="status"></span></div>
+      </div>
+      <dl class="kv">
+        <dt>{% translate "Email" %}</dt><dd data-d="email"></dd>
+        <dt>{% translate "Phone number" %}</dt><dd data-d="phone" dir="ltr"></dd>
+        <dt>{% translate "Role" %}</dt><dd data-d="role"></dd>
+        <dt>{% translate "Joined" %}</dt><dd data-d="joined"></dd>
+        <dt>{% translate "Bids" %}</dt><dd data-d="bids"></dd>
+        <dt>{% translate "Listings" %}</dt><dd data-d="listings"></dd>
+      </dl>
+      <button type="button" class="btn btn-outline btn-block" data-close>{% translate "Close" %}</button>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+  {% if user.is_admin %}<script src="{% static 'js/admin-users.js' %}?v=1"></script>{% endif %}
+{% endblock %}

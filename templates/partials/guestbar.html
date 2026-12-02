@@ -1,0 +1,51 @@
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{# Visitors: a simple top header on desktop; on phones the same links open in a sheet. #}
+<header class="guestbar">
+  <div class="guestbar-in">
+    <a class="brand" href="{% url 'landing' %}">
+      <img src="{% static 'images/logo-mark.svg' %}" alt="" class="brand-mark" width="34" height="34">
+      <span class="brand-name">{% translate "Mazadak" %}</span>
+    </a>
+    <nav aria-label="{% translate 'Main menu' %}">
+      <a class="plain" href="{% url 'auction_list' %}">{% translate "Auctions" %}</a>
+      <form method="post" action="{% url 'set_language' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% if LANGUAGE_CODE == 'ar' %}
+          <button type="submit" name="language" value="en" class="btn btn-ghost btn-sm" lang="en">English</button>
+        {% else %}
+          <button type="submit" name="language" value="ar" class="btn btn-ghost btn-sm" lang="ar">العربية</button>
+        {% endif %}
+      </form>
+      <a class="btn btn-outline btn-sm" href="{% url 'login' %}">{% translate "Log in" %}</a>
+      <a class="btn btn-sm" href="{% url 'register' %}">{% translate "Sign up" %}</a>
+    </nav>
+    <button type="button" class="icon-btn menu-btn" data-open="guest-menu" aria-haspopup="dialog" aria-label="{% translate 'Menu' %}">
+      {% include "partials/icon.html" with name="more" %}
+    </button>
+  </div>
+</header>
+
+<div class="overlay" id="guest-menu" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="guest-menu-title">
+    <div class="sheet-head">
+      <h2 id="guest-menu-title">{% translate "Menu" %}</h2>
+      <button type="button" class="icon-btn" data-close aria-label="{% translate 'Close' %}">{% include "partials/icon.html" with name="x" %}</button>
+    </div>
+    <div class="menu-list">
+      <a class="btn btn-block" href="{% url 'register' %}">{% include "partials/icon.html" with name="user-plus" %} {% translate "Sign up" %}</a>
+      <a class="btn btn-outline btn-block" href="{% url 'login' %}">{% include "partials/icon.html" with name="log-in" cls="flip" %} {% translate "Log in" %}</a>
+      <a class="btn btn-ghost btn-block" href="{% url 'auction_list' %}">{% include "partials/icon.html" with name="gavel" %} {% translate "Browse auctions" %}</a>
+      <form method="post" action="{% url 'set_language' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% if LANGUAGE_CODE == 'ar' %}
+          <button type="submit" name="language" value="en" class="btn btn-ghost btn-block" lang="en">{% include "partials/icon.html" with name="globe" %} English</button>
+        {% else %}
+          <button type="submit" name="language" value="ar" class="btn btn-ghost btn-block" lang="ar">{% include "partials/icon.html" with name="globe" %} العربية</button>
+        {% endif %}
+      </form>
+    </div>
+  </div>
+</div>

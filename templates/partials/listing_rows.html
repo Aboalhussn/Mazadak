@@ -1,0 +1,52 @@
+{% load i18n money %}
+{# Admin listing search results: cards on phones, a table on desktop. Re-rendered by admin_listings (JSON). #}
+{% with page=listings_result.page %}
+{% if page.object_list %}
+  <div class="admin-cards">
+    {% for item in page.object_list %}
+      <div class="card row-card">
+        <span class="thumb-sm">{% with cover=item.cover_image %}{% if cover %}<img src="{{ cover.image.url }}" alt="" loading="lazy">{% endif %}{% endwith %}</span>
+        <div class="grow">
+          <b><a href="{% url 'item_detail' item.pk %}">{{ item.title }}</a></b>
+          <span class="small muted">{{ item.seller.username }} · {{ item.category.display_name }}</span>
+          <div style="margin-top:6px">{% include "partials/status_pill.html" %}</div>
+        </div>
+        {% include "partials/listing_actions.html" %}
+      </div>
+    {% endfor %}
+  </div>
+  <div class="admin-table table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Item" %}</th>
+          <th scope="col">{% translate "Seller" %}</th>
+          <th scope="col">{% translate "Category" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+          <th scope="col">{% translate "Bids" %}</th>
+          <th scope="col">{% translate "Closes" %}</th>
+          <th scope="col"><span class="sr-only">{% translate "Action" %}</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in page.object_list %}
+          <tr>
+            <td><a href="{% url 'item_detail' item.pk %}">{{ item.title }}</a></td>
+            <td>{{ item.seller.username }}</td>
+            <td>{{ item.category.display_name }}</td>
+            <td>{% include "partials/status_pill.html" %}</td>
+            <td class="num">{{ item.bid_count }}</td>
+            <td class="nowrap muted">{{ item.end_time|when }}</td>
+            <td>{% include "partials/listing_actions.html" %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  {% translate "No listings match these filters" as empty_title %}
+  {% translate "Try another search or clear the filters." as empty_text %}
+  {% translate "Clear filters" as empty_label %}
+  {% include "partials/empty.html" with icon="layers" title=empty_title text=empty_text label=empty_label button_attr="data-clear-filters" %}
+{% endif %}
+{% endwith %}

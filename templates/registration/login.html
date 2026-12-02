@@ -1,0 +1,28 @@
+{% extends "registration/auth_base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Log in" %}{% endblock %}
+{% block auth_title %}{% translate "Welcome back" %}{% endblock %}
+{% block auth_text %}{% translate "Log in to follow your auctions, place bids and manage your listings." %}{% endblock %}
+{% block auth_switch %}
+  <nav class="auth-switch" aria-label="{% translate 'Account' %}">
+    <a href="{% url 'login' %}" class="on" aria-current="page">{% translate "Log in" %}</a>
+    <a href="{% url 'register' %}">{% translate "New account" %}</a>
+  </nav>
+{% endblock %}
+
+{% block content %}
+<form method="post" class="stack" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<ul class="errorlist nonfield">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  {% include "partials/field.html" with field=form.username icon="user" %}
+  {% translate "Show password" as eye %}
+  {% include "partials/field.html" with field=form.password icon="lock" eye=eye %}
+  <a class="link-btn" style="align-self:flex-start" href="{% url 'password_reset' %}">{% translate "Forgot your password?" %}</a>
+  <input type="hidden" name="next" value="{{ next }}">
+  <button type="submit" class="btn btn-block">{% include "partials/icon.html" with name="log-in" cls="ic-sm flip" %} {% translate "Log in" %}</button>
+  <div class="or-line">{% translate "Don't have an account?" %}</div>
+  <a class="btn btn-outline btn-block" href="{% url 'register' %}">{% include "partials/icon.html" with name="user-plus" cls="ic-sm" %} {% translate "Create an account" %}</a>
+  <a class="link-btn" style="align-self:center;color:var(--mz-muted)" href="{% url 'auction_list' %}">{% translate "Browse as guest" %}</a>
+</form>
+{% endblock %}

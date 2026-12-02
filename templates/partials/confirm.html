@@ -1,0 +1,15 @@
+{% load i18n %}
+{# Confirmation sheet (phone) / modal (desktop). The form posts with CSRF; app.js opens it from [data-open="{{ id }}"]. #}
+<div class="overlay" id="{{ id }}" hidden>
+  <div class="sheet confirm" role="alertdialog" aria-modal="true" aria-labelledby="{{ id }}-title" aria-describedby="{{ id }}-text">
+    <span class="icon-box{% if danger %} danger{% endif %}">{% include "partials/icon.html" with name=icon cls="ic-lg" %}</span>
+    <h2 id="{{ id }}-title">{{ title }}</h2>
+    <p class="muted" id="{{ id }}-text" data-confirm-text>{{ text }}</p>
+    <form method="post" action="{{ action }}" class="sheet-actions" data-confirm-form>
+      {% csrf_token %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button type="submit" class="btn btn-block{% if danger %} btn-danger{% endif %}">{{ confirm_label }}</button>
+      <button type="button" class="btn btn-outline btn-block" data-close>{% translate "Cancel" %}</button>
+    </form>
+  </div>
+</div>

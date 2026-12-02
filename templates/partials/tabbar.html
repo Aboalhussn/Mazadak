@@ -1,0 +1,23 @@
+{% load i18n %}
+{# Floating tab bar for phones and tablets (< 1024px). Icon-only; labels are for screen readers. #}
+<div class="tabbar">
+  <nav aria-label="{% translate 'Main menu' %}">
+    {% if user.is_admin %}
+      <a href="{% url 'dashboard' %}#overview" data-tab-link="overview" class="{% if nav_page == 'dashboard' %}on{% endif %}" aria-label="{% translate 'Dashboard' %}">{% include "partials/icon.html" with name="grid" %}</a>
+      <a href="{% url 'dashboard' %}#users" data-tab-link="users" aria-label="{% translate 'Users' %}">{% include "partials/icon.html" with name="users" %}</a>
+      <a href="{% url 'dashboard' %}#listings" data-tab-link="listings" aria-label="{% translate 'Listings' %}">{% include "partials/icon.html" with name="layers" %}</a>
+      <a href="{% url 'dashboard' %}#reports" data-tab-link="reports" aria-label="{% translate 'Reports' %}">{% include "partials/icon.html" with name="flag" %}{% if nav_reports %}<span class="count-badge">{{ nav_reports }}</span>{% endif %}</a>
+    {% elif user.is_seller %}
+      <a href="{% url 'dashboard' %}#overview" data-tab-link="overview" class="{% if nav_page == 'dashboard' %}on{% endif %}" aria-label="{% translate 'Dashboard' %}">{% include "partials/icon.html" with name="grid" %}{% if nav_unread %}<span class="count-badge">{{ nav_unread }}</span>{% endif %}</a>
+      <a href="{% url 'auction_list' %}" class="{% if nav_page == 'home' or nav_page == 'auction_list' or nav_page == 'item_detail' %}on{% endif %}" aria-label="{% translate 'Auctions' %}">{% include "partials/icon.html" with name="gavel" %}</a>
+      <a href="{% url 'create_auction' %}" class="tab-create{% if nav_page == 'create_auction' %} on{% endif %}" aria-label="{% translate 'Create listing' %}">{% include "partials/icon.html" with name="plus" %}</a>
+      <a href="{% url 'results' %}" class="{% if nav_page == 'results' %}on{% endif %}" aria-label="{% translate 'Results' %}">{% include "partials/icon.html" with name="trophy" %}</a>
+    {% else %}
+      <a href="{% url 'auction_list' %}" class="{% if nav_page == 'home' or nav_page == 'auction_list' or nav_page == 'item_detail' %}on{% endif %}" aria-label="{% translate 'Auctions' %}">{% include "partials/icon.html" with name="gavel" %}</a>
+      <a href="{% url 'dashboard' %}#watchlist" data-tab-link="watchlist" aria-label="{% translate 'Watchlist' %}">{% include "partials/icon.html" with name="heart" %}</a>
+      <a href="{% url 'dashboard' %}#bids" data-tab-link="bids" aria-label="{% translate 'My bids' %}">{% include "partials/icon.html" with name="tag" %}{% if nav_unread %}<span class="count-badge">{{ nav_unread }}</span>{% endif %}</a>
+      <a href="{% url 'results' %}" class="{% if nav_page == 'results' %}on{% endif %}" aria-label="{% translate 'Results' %}">{% include "partials/icon.html" with name="trophy" %}</a>
+    {% endif %}
+    <a href="{% url 'profile' %}" class="{% if nav_page == 'profile' or nav_page == 'settings' or nav_page == 'password_change' %}on{% endif %}" aria-label="{% translate 'Profile' %}">{% include "partials/icon.html" with name="user" %}</a>
+  </nav>
+</div>

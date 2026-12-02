@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Settings" %}{% endblock %}
+{% block back %}{% url 'profile' as back_url %}{% include "partials/back.html" with url=back_url %}{% endblock %}
+{% block page_title %}{% translate "Settings" %}{% endblock %}
+{% block crumbs %}<span>{% translate "Settings" %}</span>{% endblock %}
+
+{% block content %}
+{% get_current_language as LANGUAGE_CODE %}
+<div class="stack" style="max-width:720px;gap:22px">
+
+  <section class="settings-group" aria-labelledby="g-account">
+    <h2 id="g-account">{% translate "Account" %}</h2>
+    <div class="card settings-card">
+      <a class="set-row" href="{% url 'profile' %}">
+        <span class="icon-box">{% include "partials/icon.html" with name="user" cls="ic-sm" %}</span>
+        <span class="grow"><b>{% translate "Edit profile" %}</b><span>{% translate "Name and email" %}</span></span>
+        {% include "partials/icon.html" with name="chevron-right" cls="ic-sm chev flip" %}
+      </a>
+      <a class="set-row" href="{% url 'password_change' %}">
+        <span class="icon-box">{% include "partials/icon.html" with name="lock" cls="ic-sm" %}</span>
+        <span class="grow"><b>{% translate "Change password" %}</b><span>{% translate "Keep your account secure" %}</span></span>
+        {% include "partials/icon.html" with name="chevron-right" cls="ic-sm chev flip" %}
+      </a>
+    </div>
+  </section>
+
+  <section class="settings-group" aria-labelledby="g-prefs">
+    <h2 id="g-prefs">{% translate "Preferences" %}</h2>
+    <div class="card settings-card">
+      <form method="post" action="{% url 'set_language' %}" data-autosubmit>
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <div class="set-row stack-sm">
+          <span class="icon-box">{% include "partials/icon.html" with name="globe" cls="ic-sm" %}</span>
+          <span class="grow"><b id="lang-label">{% translate "Language" %}</b><span>{% translate "The language of the whole site" %}</span></span>
+          <div class="set-ctrl">
+            <select name="language" aria-labelledby="lang-label">
+              <option value="ar" lang="ar"{% if LANGUAGE_CODE == 'ar' %} selected{% endif %}>العربية</option>
+              <option value="en" lang="en"{% if LANGUAGE_CODE == 'en' %} selected{% endif %}>English</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-sm no-js-only">{% translate "Save" %}</button>
+        </div>
+      </form>
+      <form method="post" action="{% url 'settings' %}" data-autosubmit data-ajax>
+        {% csrf_token %}
+        <div class="set-row stack-sm">
+          <span class="icon-box">{% include "partials/icon.html" with name="coins" cls="ic-sm" %}</span>
+          <span class="grow"><b id="cur-label">{% translate "Preferred currency" %}</b><span>{% translate "Prices are shown and entered in this currency" %}</span></span>
+          <div class="set-ctrl">
+            <select name="preferred_currency" aria-labelledby="cur-label">
+              {% for value, label in currency_form.fields.preferred_currency.choices %}
+                <option value="{{ value }}"{% if currency_form.preferred_currency.value == value %} selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <button type="submit" class="btn btn-sm no-js-only">{% translate "Save" %}</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="settings-group" aria-labelledby="g-notes">
+    <h2 id="g-notes">{% translate "Notifications" %}</h2>
+    <div class="card settings-card">
+      <a class="set-row" href="{% url 'dashboard' %}#notifications">
+        <span class="icon-box">{% include "partials/icon.html" with name="bell" cls="ic-sm" %}</span>
+        <span class="grow"><b>{% translate "Notifications" %}</b><span>{% if nav_unread %}{% blocktranslate count counter=nav_unread %}{{ counter }} unread{% plural %}{{ counter }} unread{% endblocktranslate %}{% else %}{% translate "You're all caught up" %}{% endif %}</span></span>
+        {% if nav_unread %}<span class="pill pill-warning">{{ nav_unread }}</span>{% endif %}
+        {% include "partials/icon.html" with name="chevron-right" cls="ic-sm chev flip" %}
+      </a>
+      {% if nav_unread %}
+        <form method="post" action="{% url 'mark_notifications_read' %}" data-ajax="read">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{% url 'settings' %}">
+          <button type="submit" class="set-row">
+            <span class="icon-box">{% include "partials/icon.html" with name="check" cls="ic-sm" %}</span>
+            <span class="grow"><b>{% translate "Mark all as read" %}</b><span>{% translate "Clear the unread badge" %}</span></span>
+          </button>
+        </form>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="settings-group" aria-label="{% translate 'Log out' %}">
+    <div class="card settings-card">
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="set-row danger" data-open="logout-confirm" aria-haspopup="dialog">
+          <span class="icon-box danger">{% include "partials/icon.html" with name="log-out" cls="ic-sm flip" %}</span>
+          <span class="grow"><b>{% translate "Log out" %}</b><span>{% translate "Sign out of this device" %}</span></span>
+        </button>
+      </form>
+    </div>
+  </section>
+</div>
+
+{% url 'logout' as logout_url %}
+{% translate "Log out" as t %}{% translate "Are you sure you want to log out?" as x %}
+{% include "partials/confirm.html" with id="logout-confirm" icon="log-out" title=t text=x action=logout_url confirm_label=t danger=True %}
+{% endblock %}

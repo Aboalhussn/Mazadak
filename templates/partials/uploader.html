@@ -1,0 +1,26 @@
+{% load i18n %}
+{# Photo uploader (static/js/upload.js). Without JS the native file input and the remove checkboxes work as before. #}
+<div class="field{% if form.images.errors %} has-error{% endif %}" data-uploader data-max="8" data-max-bytes="5242880" data-field-box>
+  <span class="label" id="photos-label">{% translate "Photos" %}</span>
+  <div class="drop">
+    <span class="icon-box">{% include "partials/icon.html" with name="image" %}</span>
+    <strong>{% translate "Drag photos here" %}</strong>
+    <span class="small">{% translate "Up to 8 photos, 5 MB each. The first photo is the cover." %}</span>
+    <button type="button" class="btn btn-dashed btn-sm js-only" data-add-photos aria-describedby="photos-label">{% include "partials/icon.html" with name="upload" cls="ic-sm" %} {% translate "Add photos" %}</button>
+    {{ form.images }}
+  </div>
+  <div class="thumbs">
+    {% for image in existing_images %}
+      <div class="thumb{% if image.pk|stringformat:'s' in form.remove_images.value %} removed{% endif %}" data-existing>
+        <img src="{{ image.image.url }}" alt="">
+        <label class="no-js-only small" style="position:absolute;inset-block-end:4px;inset-inline-start:6px;background:#fff;border-radius:8px;padding:0 6px">
+          <input type="checkbox" name="remove_images" value="{{ image.pk }}" {% if image.pk|stringformat:'s' in form.remove_images.value %}checked{% endif %}> {% translate "Remove" %}
+        </label>
+        <button type="button" class="thumb-x js-only" aria-label="{% translate 'Remove photo' %}">{% include "partials/icon.html" with name="x" cls="ic-sm" %}</button>
+      </div>
+    {% endfor %}
+  </div>
+  {% if form.images.errors %}<ul class="errorlist">{% for e in form.images.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  {% if form.remove_images.errors %}<ul class="errorlist">{% for e in form.remove_images.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  <div class="field-error" data-error></div>
+</div>

@@ -1,0 +1,16 @@
+{% load i18n l10n money %}
+{# Bid form with a +/- stepper (step = minimum increment). Posted with fetch() by auction.js. #}
+<form method="post" action="{% url 'place_bid' item.pk %}" class="stack" data-bid-form novalidate>
+  {% csrf_token %}
+  <div class="field">
+    <label for="bid-amount{{ suffix }}">{% translate "Your bid" %} ({{ currency }})</label>
+    <div class="qty" data-bid-stepper data-step="{{ increment_input|unlocalize }}">
+      <button type="button" data-dec aria-label="{% translate 'Decrease' %}">{% include "partials/icon.html" with name="minus" %}</button>
+      <input type="number" name="amount" id="bid-amount{{ suffix }}" value="{{ minimum_bid_input|unlocalize }}" min="{{ minimum_bid_input|unlocalize }}"
+             step="{% if currency == 'USD' %}0.01{% else %}1{% endif %}" inputmode="decimal" required>
+      <button type="button" data-inc aria-label="{% translate 'Increase' %}">{% include "partials/icon.html" with name="plus" %}</button>
+    </div>
+    <div class="hint">{% translate "Minimum bid" %}: <strong class="nowrap" data-field="minimum_bid_display">{% money minimum_bid round_up=True %}</strong> · {% translate "Minimum increment" %} <span class="nowrap">{% money item.min_increment %}</span></div>
+  </div>
+  <button type="submit" class="btn btn-block">{% include "partials/icon.html" with name="gavel" cls="ic-sm" %} {% translate "Place bid" %}</button>
+</form>

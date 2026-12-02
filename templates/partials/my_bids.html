@@ -1,0 +1,40 @@
+{% load i18n money %}
+{# The buyer's bidding history: cards on phones (bug 6), a table on desktop. #}
+<div class="admin-cards">
+  {% for bid in bids_page.object_list %}
+    <div class="card row-card">
+      <div class="grow">
+        <b><a href="{% url 'item_detail' bid.item_id %}">{{ bid.item.title }}</a></b>
+        <span class="small muted nowrap">{{ bid.timestamp|when }}</span>
+        <div style="margin-top:6px">{% include "partials/bid_status.html" %}</div>
+      </div>
+      <div class="end">
+        <b class="num">{% money bid.amount %}</b>
+        {% if bid.item.is_open and bid.amount != bid.item_top %}<a class="btn btn-sm" href="{% url 'item_detail' bid.item_id %}#bid">{% translate "Bid again" %}</a>{% endif %}
+      </div>
+    </div>
+  {% endfor %}
+</div>
+<div class="admin-table table-wrap">
+  <table class="data-table">
+    <thead><tr><th scope="col">{% translate "Item" %}</th><th scope="col">{% translate "Your bid" %}</th><th scope="col">{% translate "Time" %}</th><th scope="col">{% translate "Status" %}</th><th scope="col"><span class="sr-only">{% translate "Action" %}</span></th></tr></thead>
+    <tbody>
+      {% for bid in bids_page.object_list %}
+        <tr>
+          <td><a href="{% url 'item_detail' bid.item_id %}">{{ bid.item.title }}</a></td>
+          <td class="num"><b>{% money bid.amount %}</b></td>
+          <td class="nowrap muted">{{ bid.timestamp|when }}</td>
+          <td>{% include "partials/bid_status.html" %}</td>
+          <td>{% if bid.item.is_open and bid.amount != bid.item_top %}<a class="btn btn-sm" href="{% url 'item_detail' bid.item_id %}#bid">{% translate "Bid again" %}</a>{% endif %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if bids_page.has_other_pages %}
+  <nav class="pager" aria-label="{% translate 'Pages' %}">
+    {% if bids_page.has_previous %}<a href="?page={{ bids_page.previous_page_number }}#bids">{% include "partials/icon.html" with name="chevron-left" cls="ic-sm flip" %}</a>{% endif %}
+    <span class="on">{% blocktranslate with number=bids_page.number total=bids_page.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktranslate %}</span>
+    {% if bids_page.has_next %}<a href="?page={{ bids_page.next_page_number }}#bids">{% include "partials/icon.html" with name="chevron-right" cls="ic-sm flip" %}</a>{% endif %}
+  </nav>
+{% endif %}

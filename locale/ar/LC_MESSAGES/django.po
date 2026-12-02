@@ -1,0 +1,2471 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-31 15:12+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: .\auction_project\settings.py:167
+msgid "English"
+msgstr "الإنجليزية"
+
+#: .\auction_project\settings.py:168
+msgid "Arabic"
+msgstr "العربية"
+
+#: .\auctions\admin.py:17
+msgid "Personal info"
+msgstr "المعلومات الشخصية"
+
+#: .\auctions\admin.py:18
+msgid "Role and status"
+msgstr "الدور والحالة"
+
+#: .\auctions\admin.py:19
+msgid "Important dates"
+msgstr "تواريخ مهمة"
+
+#: .\auctions\forms.py:22
+msgid "Enter a valid phone number, for example 07701234567 or +9647701234567."
+msgstr "أدخل رقم هاتف صحيحاً، مثل 07701234567 أو ‎+9647701234567."
+
+#: .\auctions\forms.py:28 .\auctions\templates\auctions\dashboard.html:389
+#: .\templates\partials\user_rows.html:27
+msgid "Phone number"
+msgstr "رقم الهاتف"
+
+#: .\auctions\forms.py:30
+msgid "Only administrators see it, and the seller sees the winner's number when an auction ends."
+msgstr "يراه المديرون فقط، ويرى البائع رقم الفائز عند انتهاء المزاد."
+
+#: .\auctions\forms.py:47
+msgid "I want to"
+msgstr "أريد أن"
+
+#: .\auctions\forms.py:49
+msgid "Buy items (buyer)"
+msgstr "أشتري (مشتري)"
+
+#: .\auctions\forms.py:50
+msgid "Sell items (seller)"
+msgstr "أبيع (بائع)"
+
+#: .\auctions\forms.py:64 .\auctions\forms.py:101
+msgid "An account with this email already exists."
+msgstr "يوجد حساب مسجل بهذا البريد الإلكتروني."
+
+#: .\auctions\forms.py:124
+#, python-format
+msgid "Each photo must be 5 MB or smaller (%(name)s is too large)."
+msgstr "يجب ألا يزيد حجم كل صورة عن 5 ميغابايت (%(name)s كبيرة جداً)."
+
+#: .\auctions\forms.py:138 .\auctions\templates\auctions\create_auction.html:32
+#: .\auctions\templates\auctions\create_auction.html:68
+#: .\auctions\templates\auctions\item_detail.html:21
+#: .\auctions\templates\auctions\item_detail.html:29
+#: .\templates\partials\uploader.html:4
+msgid "Photos"
+msgstr "الصور"
+
+#: .\auctions\forms.py:140 .\templates\partials\uploader.html:8
+msgid "Up to 8 photos, 5 MB each. The first photo is the cover."
+msgstr "حتى 8 صور، بحجم 5 ميغابايت لكل منها. الصورة الأولى هي صورة الغلاف."
+
+#: .\auctions\forms.py:146
+msgid "Remove photos"
+msgstr "حذف الصور"
+
+#: .\auctions\forms.py:158
+msgid "Opening date and time"
+msgstr "تاريخ ووقت الافتتاح"
+
+#: .\auctions\forms.py:159
+msgid "Closing date and time"
+msgstr "تاريخ ووقت الإغلاق"
+
+#: .\auctions\forms.py:172
+#, python-format
+msgid "Starting price (%(currency)s)"
+msgstr "السعر الابتدائي (%(currency)s)"
+
+#: .\auctions\forms.py:173
+#, python-format
+msgid "Minimum bid increment (%(currency)s)"
+msgstr "الحد الأدنى لزيادة المزايدة (%(currency)s)"
+
+#: .\auctions\forms.py:193 .\auctions\templates\auctions\create_auction.html:49
+msgid "Locked because this item already has bids."
+msgstr "مقفل لأن هذه السلعة لديها مزايدات."
+
+#: .\auctions\forms.py:196 .\auctions\forms.py:197
+msgid "Choose a category"
+msgstr "اختر فئة"
+
+#: .\auctions\forms.py:198
+msgid "e.g. Vintage film camera"
+msgstr "مثال: كاميرا أفلام قديمة"
+
+#: .\auctions\forms.py:199
+msgid "Condition, size, what is included…"
+msgstr "الحالة، المقاس، وما يشمله الإعلان…"
+
+#: .\auctions\forms.py:220 .\auctions\forms.py:295
+msgid "This amount is too small. It must be at least 0.01 USD."
+msgstr "هذا المبلغ صغير جداً. يجب ألا يقل عن 0.01 دولار."
+
+#: .\auctions\forms.py:227
+msgid "The closing time must be later than the opening time."
+msgstr "يجب أن يكون وقت الإغلاق بعد وقت الافتتاح."
+
+#: .\auctions\forms.py:229
+msgid "The closing time must be in the future."
+msgstr "يجب أن يكون وقت الإغلاق في المستقبل."
+
+#: .\auctions\forms.py:234
+msgid "Add at least one photo."
+msgstr "أضف صورة واحدة على الأقل."
+
+#: .\auctions\forms.py:236
+#, python-format
+msgid "An item can have at most %(max)d photos."
+msgstr "يمكن أن تحتوي السلعة على %(max)d صور كحد أقصى."
+
+#: .\auctions\forms.py:251 .\auctions\templates\auctions\dashboard.html:134
+#: .\auctions\templates\auctions\dashboard.html:164
+#: .\auctions\templates\auctions\dashboard.html:180
+#: .\auctions\templates\auctions\dashboard.html:200
+#: .\auctions\templates\auctions\home.html:12
+#: .\auctions\templates\auctions\home.html:34
+#: .\templates\partials\auction_filters.html:9
+msgid "Search"
+msgstr "بحث"
+
+#: .\auctions\forms.py:254 .\templates\partials\auction_filters.html:12
+msgid "Search by title or description"
+msgstr "ابحث بالعنوان أو الوصف"
+
+#: .\auctions\forms.py:257 .\auctions\templates\auctions\create_auction.html:67
+#: .\auctions\templates\auctions\dashboard.html:184
+#: .\auctions\templates\auctions\item_detail.html:152
+#: .\templates\partials\auction_filters.html:17
+#: .\templates\partials\listing_rows.html:24
+msgid "Category"
+msgstr "الفئة"
+
+#: .\auctions\forms.py:257 .\auctions\templates\auctions\dashboard.html:186
+#: .\templates\partials\auction_filters.html:19
+msgid "All categories"
+msgstr "كل الفئات"
+
+#: .\auctions\forms.py:259 .\templates\partials\auction_filters.html:27
+msgid "Min price"
+msgstr "أقل سعر"
+
+#: .\auctions\forms.py:260 .\templates\partials\auction_filters.html:31
+msgid "Max price"
+msgstr "أعلى سعر"
+
+#: .\auctions\forms.py:271
+msgid "The minimum price cannot be greater than the maximum price."
+msgstr "لا يمكن أن يكون أقل سعر أكبر من أعلى سعر."
+
+#: .\auctions\forms.py:278 .\templates\partials\bid_form.html:6
+#: .\templates\partials\my_bids.html:20
+msgid "Your bid"
+msgstr "مزايدتك"
+
+#: .\auctions\forms.py:286
+#, python-format
+msgid "Your bid (%(currency)s)"
+msgstr "مزايدتك (%(currency)s)"
+
+#: .\auctions\forms.py:303
+msgid "What is wrong with this listing?"
+msgstr "ما المشكلة في هذا الإعلان؟"
+
+#: .\auctions\forms.py:313
+msgid "Iraqi dinars per 1 US dollar"
+msgstr "عدد الدنانير العراقية مقابل 1 دولار أمريكي"
+
+#: .\auctions\forms.py:319
+msgid "The exchange rate must be greater than zero."
+msgstr "يجب أن يكون سعر الصرف أكبر من صفر."
+
+#: .\auctions\models.py:14
+msgid "US dollar (USD)"
+msgstr "الدولار الأمريكي (USD)"
+
+#: .\auctions\models.py:15
+msgid "Iraqi dinar (IQD)"
+msgstr "الدينار العراقي (IQD)"
+
+#: .\auctions\models.py:26 .\auctions\templates\auctions\dashboard.html:141
+#: .\templates\registration\register.html:28
+msgid "Buyer"
+msgstr "مشتري"
+
+#: .\auctions\models.py:27 .\auctions\templates\auctions\dashboard.html:142
+#: .\auctions\templates\auctions\item_detail.html:131
+#: .\auctions\templates\auctions\results.html:29
+#: .\templates\partials\listing_rows.html:23
+#: .\templates\registration\register.html:34
+msgid "Seller"
+msgstr "بائع"
+
+#: .\auctions\models.py:28 .\auctions\templates\auctions\dashboard.html:143
+msgid "Administrator"
+msgstr "مدير"
+
+#: .\auctions\models.py:30
+msgid "email address"
+msgstr "البريد الإلكتروني"
+
+#: .\auctions\models.py:31
+msgid "role"
+msgstr "الدور"
+
+#: .\auctions\models.py:33
+msgid "preferred currency"
+msgstr "العملة المفضلة"
+
+#: .\auctions\models.py:37
+msgid "phone number"
+msgstr "رقم الهاتف"
+
+#: .\auctions\models.py:63
+msgid "name (English)"
+msgstr "الاسم (بالإنجليزية)"
+
+#: .\auctions\models.py:64
+msgid "name (Arabic)"
+msgstr "الاسم (بالعربية)"
+
+#: .\auctions\models.py:65 .\auctions\models.py:95
+msgid "description"
+msgstr "الوصف"
+
+#: .\auctions\models.py:69 .\auctions\models.py:92
+msgid "category"
+msgstr "الفئة"
+
+#: .\auctions\models.py:70
+msgid "categories"
+msgstr "الفئات"
+
+#: .\auctions\models.py:82
+msgid "Scheduled"
+msgstr "مجدول"
+
+#: .\auctions\models.py:83 .\auctions\templates\auctions\dashboard.html:150
+#: .\templates\partials\user_rows.html:15
+#: .\templates\partials\user_rows.html:47
+msgid "Active"
+msgstr "نشط"
+
+#: .\auctions\models.py:84 .\auctions\views.py:112
+#: .\templates\partials\status_pill.html:1
+msgid "Closed"
+msgstr "مغلق"
+
+#: .\auctions\models.py:85 .\auctions\models.py:221
+#: .\auctions\templates\auctions\item_detail.html:114
+#: .\auctions\templates\auctions\results.html:21
+#: .\auctions\templates\auctions\results.html:35
+#: .\templates\partials\result_pill.html:1
+#: .\templates\partials\status_pill.html:1
+msgid "No winner"
+msgstr "بلا فائز"
+
+#: .\auctions\models.py:86 .\auctions\templates\auctions\dashboard.html:197
+#: .\templates\partials\bid_status.html:1
+#: .\templates\partials\notifications.html:34
+#: .\templates\partials\status_pill.html:1
+msgid "Removed"
+msgstr "محذوف"
+
+#: .\auctions\models.py:89
+msgid "seller"
+msgstr "البائع"
+
+#: .\auctions\models.py:94
+msgid "title"
+msgstr "العنوان"
+
+#: .\auctions\models.py:96
+msgid "starting price (USD)"
+msgstr "السعر الابتدائي (USD)"
+
+#: .\auctions\models.py:97
+msgid "minimum bid increment (USD)"
+msgstr "الحد الأدنى لزيادة المزايدة (USD)"
+
+#: .\auctions\models.py:98
+msgid "start time"
+msgstr "وقت البدء"
+
+#: .\auctions\models.py:99
+msgid "end time"
+msgstr "وقت الانتهاء"
+
+#: .\auctions\models.py:100
+msgid "status"
+msgstr "الحالة"
+
+#: .\auctions\models.py:107
+msgid "winner"
+msgstr "الفائز"
+
+#: .\auctions\models.py:110
+msgid "final price (USD)"
+msgstr "السعر النهائي (USD)"
+
+#: .\auctions\models.py:112
+msgid "created at"
+msgstr "تاريخ الإنشاء"
+
+#: .\auctions\models.py:116 .\auctions\models.py:166 .\auctions\models.py:182
+#: .\auctions\models.py:201 .\auctions\models.py:233
+msgid "auction item"
+msgstr "سلعة المزاد"
+
+#: .\auctions\models.py:117
+msgid "auction items"
+msgstr "سلع المزاد"
+
+#: .\auctions\models.py:168
+msgid "image"
+msgstr "الصورة"
+
+#: .\auctions\models.py:169
+msgid "uploaded at"
+msgstr "تاريخ الرفع"
+
+#: .\auctions\models.py:173
+msgid "item image"
+msgstr "صورة السلعة"
+
+#: .\auctions\models.py:174
+msgid "item images"
+msgstr "صور السلعة"
+
+#: .\auctions\models.py:184
+msgid "bidder"
+msgstr "المزايد"
+
+#: .\auctions\models.py:185
+msgid "amount (USD)"
+msgstr "المبلغ (USD)"
+
+#: .\auctions\models.py:186 .\auctions\models.py:237
+msgid "time"
+msgstr "الوقت"
+
+#: .\auctions\models.py:190
+msgid "bid"
+msgstr "مزايدة"
+
+#: .\auctions\models.py:191
+msgid "bids"
+msgstr "المزايدات"
+
+#: .\auctions\models.py:199
+msgid "user"
+msgstr "المستخدم"
+
+#: .\auctions\models.py:203
+msgid "date added"
+msgstr "تاريخ الإضافة"
+
+#: .\auctions\models.py:208
+msgid "watchlist entry"
+msgstr "عنصر في قائمة المتابعة"
+
+#: .\auctions\models.py:209
+msgid "watchlist entries"
+msgstr "عناصر قائمة المتابعة"
+
+#: .\auctions\models.py:217
+msgid "Outbid"
+msgstr "تم تجاوز مزايدتك"
+
+#: .\auctions\models.py:218 .\auctions\templates\auctions\landing.html:107
+msgid "New bid"
+msgstr "مزايدة جديدة"
+
+#: .\auctions\models.py:219 .\auctions\templates\auctions\dashboard.html:42
+#: .\auctions\templates\auctions\dashboard.html:88
+#: .\auctions\templates\auctions\dashboard.html:310
+#: .\templates\partials\bid_status.html:1
+#: .\templates\partials\result_pill.html:1
+msgid "Won"
+msgstr "فوز"
+
+#: .\auctions\models.py:220 .\auctions\templates\auctions\results.html:21
+#: .\auctions\templates\auctions\results.html:106
+#: .\auctions\templates\auctions\results.html:123
+msgid "Sold"
+msgstr "تم البيع"
+
+#: .\auctions\models.py:222
+msgid "Listing reported"
+msgstr "إبلاغ عن إعلان"
+
+#: .\auctions\models.py:225
+msgid "recipient"
+msgstr "المستلم"
+
+#: .\auctions\models.py:235
+msgid "kind"
+msgstr "النوع"
+
+#: .\auctions\models.py:236
+msgid "message"
+msgstr "الرسالة"
+
+#: .\auctions\models.py:238
+msgid "read"
+msgstr "مقروء"
+
+#: .\auctions\models.py:242
+msgid "notification"
+msgstr "إشعار"
+
+#: .\auctions\models.py:243
+msgid "notifications"
+msgstr "الإشعارات"
+
+#: .\auctions\models.py:251
+#, python-format
+msgid "You were outbid on “%(item)s”."
+msgstr "تم تجاوز مزايدتك على «%(item)s»."
+
+#: .\auctions\models.py:252
+#, python-format
+msgid "New bid on your listing “%(item)s”."
+msgstr "مزايدة جديدة على إعلانك «%(item)s»."
+
+#: .\auctions\models.py:253
+#, python-format
+msgid "You won the auction for “%(item)s”."
+msgstr "فزت بمزاد «%(item)s»."
+
+#: .\auctions\models.py:254
+#, python-format
+msgid "Your listing “%(item)s” has been sold."
+msgstr "تم بيع إعلانك «%(item)s»."
+
+#: .\auctions\models.py:255
+#, python-format
+msgid "Your listing “%(item)s” ended with no bids."
+msgstr "انتهى إعلانك «%(item)s» دون مزايدات."
+
+#: .\auctions\models.py:256
+#, python-format
+msgid "The listing “%(item)s” was reported."
+msgstr "تم الإبلاغ عن الإعلان «%(item)s»."
+
+#: .\auctions\models.py:265
+msgid "currency"
+msgstr "العملة"
+
+#: .\auctions\models.py:270
+msgid "rate per 1 USD"
+msgstr "السعر مقابل 1 دولار"
+
+#: .\auctions\models.py:271
+msgid "updated at"
+msgstr "آخر تحديث"
+
+#: .\auctions\models.py:278
+msgid "updated by"
+msgstr "حُدّث بواسطة"
+
+#: .\auctions\models.py:282
+msgid "exchange rate"
+msgstr "سعر الصرف"
+
+#: .\auctions\models.py:283
+msgid "exchange rates"
+msgstr "أسعار الصرف"
+
+#: .\auctions\templates\auctions\create_auction.html:4
+#: .\auctions\templates\auctions\create_auction.html:6
+#: .\auctions\templates\auctions\dashboard.html:271
+#: .\auctions\templates\auctions\item_detail.html:122
+msgid "Edit listing"
+msgstr "تعديل الإعلان"
+
+#: .\auctions\templates\auctions\create_auction.html:4
+#: .\auctions\templates\auctions\create_auction.html:6
+#: .\templates\partials\sidebar.html:34 .\templates\partials\tabbar.html:13
+msgid "Create listing"
+msgstr "إنشاء إعلان"
+
+#: .\auctions\templates\auctions\create_auction.html:7
+#: .\auctions\templates\auctions\dashboard.html:241 .\auctions\views.py:491
+#: .\templates\partials\sidebar.html:35
+msgid "My listings"
+msgstr "إعلاناتي"
+
+#: .\auctions\templates\auctions\create_auction.html:7
+msgid "New"
+msgstr "جديد"
+
+#: .\auctions\templates\auctions\create_auction.html:13
+#: .\templates\registration\register.html:17
+msgid "Steps"
+msgstr "الخطوات"
+
+#: .\auctions\templates\auctions\create_auction.html:18
+msgid "Please fix the highlighted fields."
+msgstr "يرجى تصحيح الحقول المظللة."
+
+#: .\auctions\templates\auctions\create_auction.html:21
+msgid "Item details"
+msgstr "تفاصيل السلعة"
+
+#: .\auctions\templates\auctions\create_auction.html:25
+msgid "Describe your item so buyers know exactly what they are bidding on."
+msgstr "صف سلعتك ليعرف المشترون تماماً على ماذا يزايدون."
+
+#: .\auctions\templates\auctions\create_auction.html:36
+msgid "Clear photos sell better. Drag a photo to change the order."
+msgstr "الصور الواضحة تبيع أفضل. اسحب الصورة لتغيير الترتيب."
+
+#: .\auctions\templates\auctions\create_auction.html:41
+msgid "Price and schedule"
+msgstr "السعر والموعد"
+
+#: .\auctions\templates\auctions\create_auction.html:46
+#, python-format
+msgid "Enter prices in %(currency)s. They are saved in US dollars at the exchange rate set by the administrator."
+msgstr "أدخل الأسعار بـ %(currency)s. تُحفظ بالدولار الأمريكي حسب سعر الصرف الذي يحدده المدير."
+
+#: .\auctions\templates\auctions\create_auction.html:56
+msgid "Times are in Baghdad time. If the opening time has already passed, the auction starts as soon as you publish."
+msgstr "الأوقات بتوقيت بغداد. إذا كان وقت الافتتاح قد مضى، يبدأ المزاد فور النشر."
+
+#: .\auctions\templates\auctions\create_auction.html:59
+msgid "Review"
+msgstr "المراجعة"
+
+#: .\auctions\templates\auctions\create_auction.html:63
+msgid "Check everything before you publish."
+msgstr "راجع كل شيء قبل النشر."
+
+#: .\auctions\templates\auctions\create_auction.html:66
+msgid "Title"
+msgstr "العنوان"
+
+#: .\auctions\templates\auctions\create_auction.html:66
+#: .\auctions\templates\auctions\create_auction.html:67
+#: .\auctions\templates\auctions\create_auction.html:68
+#: .\auctions\templates\auctions\create_auction.html:69
+#: .\auctions\templates\auctions\create_auction.html:70
+#: .\auctions\templates\auctions\create_auction.html:71
+#: .\auctions\templates\auctions\create_auction.html:72
+msgid "Edit"
+msgstr "تعديل"
+
+#: .\auctions\templates\auctions\create_auction.html:69
+#: .\auctions\templates\auctions\item_detail.html:148
+#: .\auctions\templates\auctions\landing.html:218 .\auctions\views.py:154
+msgid "Starting price"
+msgstr "السعر الابتدائي"
+
+#: .\auctions\templates\auctions\create_auction.html:70
+#: .\auctions\templates\auctions\item_detail.html:149
+#: .\templates\partials\bid_form.html:13
+msgid "Minimum increment"
+msgstr "الحد الأدنى للزيادة"
+
+#: .\auctions\templates\auctions\create_auction.html:71
+#: .\auctions\templates\auctions\item_detail.html:150
+msgid "Opens"
+msgstr "يفتح"
+
+#: .\auctions\templates\auctions\create_auction.html:72
+#: .\auctions\templates\auctions\item_detail.html:151
+#: .\templates\partials\listing_rows.html:27
+msgid "Closes"
+msgstr "يغلق"
+
+#: .\auctions\templates\auctions\create_auction.html:77
+#: .\auctions\templates\auctions\home.html:77 .\templates\partials\pager.html:3
+#: .\templates\registration\register.html:78
+msgid "Previous"
+msgstr "السابق"
+
+#: .\auctions\templates\auctions\create_auction.html:78
+#: .\auctions\templates\auctions\home.html:79 .\templates\partials\pager.html:5
+#: .\templates\registration\register.html:79
+msgid "Next"
+msgstr "التالي"
+
+#: .\auctions\templates\auctions\create_auction.html:79
+#: .\templates\registration\profile.html:55
+msgid "Save changes"
+msgstr "حفظ التغييرات"
+
+#: .\auctions\templates\auctions\create_auction.html:79
+msgid "Publish listing"
+msgstr "نشر الإعلان"
+
+#: .\auctions\templates\auctions\dashboard.html:4
+#: .\auctions\templates\auctions\dashboard.html:5
+#: .\auctions\templates\auctions\dashboard.html:6
+#: .\templates\partials\sidebar.html:24 .\templates\partials\sidebar.html:32
+#: .\templates\partials\tabbar.html:6 .\templates\partials\tabbar.html:11
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+#: .\auctions\templates\auctions\dashboard.html:16
+#, python-format
+msgid "Hi, %(name)s!"
+msgstr "هلا، %(name)s!"
+
+#: .\auctions\templates\auctions\dashboard.html:17
+msgid "Here is the platform at a glance."
+msgstr "نظرة سريعة على المنصة."
+
+#: .\auctions\templates\auctions\dashboard.html:17
+msgid "Here is how your sales are doing."
+msgstr "إليك ملخص مبيعاتك."
+
+#: .\auctions\templates\auctions\dashboard.html:17
+msgid "Ready to bid today?"
+msgstr "جاهز للمزايدة اليوم؟"
+
+#: .\auctions\templates\auctions\dashboard.html:24
+#: .\auctions\templates\auctions\dashboard.html:63
+msgid "Total users"
+msgstr "إجمالي المستخدمين"
+
+#: .\auctions\templates\auctions\dashboard.html:27
+#: .\auctions\templates\auctions\dashboard.html:67
+#: .\auctions\templates\auctions\home.html:4
+#: .\auctions\templates\auctions\home.html:25
+#: .\auctions\templates\auctions\landing.html:26
+#: .\auctions\templates\auctions\landing.html:50
+#: .\auctions\templates\auctions\landing.html:119
+#: .\auctions\templates\auctions\landing.html:198
+#: .\auctions\templates\auctions\landing.html:305 .\templates\base.html:71
+msgid "Live auctions"
+msgstr "المزادات الحالية"
+
+#: .\auctions\templates\auctions\dashboard.html:28
+#: .\auctions\templates\auctions\dashboard.html:259
+#: .\auctions\templates\auctions\dashboard.html:392
+#: .\templates\partials\listing_rows.html:26
+#: .\templates\partials\user_rows.html:31
+msgid "Bids"
+msgstr "المزايدات"
+
+#: .\auctions\templates\auctions\dashboard.html:29
+#: .\auctions\templates\auctions\dashboard.html:68
+msgid "Open reports"
+msgstr "بلاغات مفتوحة"
+
+#: .\auctions\templates\auctions\dashboard.html:32
+#: .\auctions\templates\auctions\dashboard.html:82
+msgid "Total sales"
+msgstr "إجمالي المبيعات"
+
+#: .\auctions\templates\auctions\dashboard.html:35
+#: .\auctions\templates\auctions\dashboard.html:83
+msgid "Items sold"
+msgstr "السلع المباعة"
+
+#: .\auctions\templates\auctions\dashboard.html:36
+#: .\auctions\templates\auctions\dashboard.html:84
+msgid "Active listings"
+msgstr "الإعلانات النشطة"
+
+#: .\auctions\templates\auctions\dashboard.html:39
+msgid "Auctions you are bidding on"
+msgstr "مزادات تزايد عليها"
+
+#: .\auctions\templates\auctions\dashboard.html:43
+#: .\auctions\templates\auctions\dashboard.html:90
+#: .\auctions\templates\auctions\item_detail.html:51
+msgid "Watching"
+msgstr "متابَع"
+
+#: .\auctions\templates\auctions\dashboard.html:57
+#: .\templates\partials\section_back.html:1
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#: .\auctions\templates\auctions\dashboard.html:60
+#, python-format
+msgid "%(counter)s auction has passed its closing time but is not closed yet. Check that the close_auctions task is running."
+msgid_plural "%(counter)s auctions have passed their closing time but are not closed yet. Check that the close_auctions task is running."
+msgstr[0] "%(counter)s مزاد تجاوز وقت إغلاقه ولم يُغلق بعد. تأكد من أن مهمة close_auctions تعمل."
+msgstr[1] "%(counter)s مزاد تجاوز وقت إغلاقه ولم يُغلق بعد. تأكد من أن مهمة close_auctions تعمل."
+msgstr[2] "%(counter)s مزاد تجاوزا وقت الإغلاق ولم يُغلقا بعد. تأكد من أن مهمة close_auctions تعمل."
+msgstr[3] "%(counter)s مزادات تجاوزت وقت الإغلاق ولم تُغلق بعد. تأكد من أن مهمة close_auctions تعمل."
+msgstr[4] "%(counter)s مزاداً تجاوزت وقت الإغلاق ولم تُغلق بعد. تأكد من أن مهمة close_auctions تعمل."
+msgstr[5] "%(counter)s مزاد تجاوزت وقت الإغلاق ولم تُغلق بعد. تأكد من أن مهمة close_auctions تعمل."
+
+#: .\auctions\templates\auctions\dashboard.html:64
+#: .\auctions\templates\auctions\dashboard.html:129
+msgid "Buyers"
+msgstr "المشترون"
+
+#: .\auctions\templates\auctions\dashboard.html:65
+#: .\auctions\templates\auctions\dashboard.html:130
+msgid "Sellers"
+msgstr "البائعون"
+
+#: .\auctions\templates\auctions\dashboard.html:66
+msgid "Disabled accounts"
+msgstr "الحسابات المعطّلة"
+
+#: .\auctions\templates\auctions\dashboard.html:71
+#: .\auctions\templates\auctions\dashboard.html:72
+msgid "New users per month"
+msgstr "المستخدمون الجدد شهرياً"
+
+#: .\auctions\templates\auctions\dashboard.html:85
+msgid "Auctions I'm bidding on"
+msgstr "مزادات أزايد عليها"
+
+#: .\auctions\templates\auctions\dashboard.html:87
+msgid "Bidding"
+msgstr "أزايد عليها"
+
+#: .\auctions\templates\auctions\dashboard.html:89
+#: .\templates\partials\bid_status.html:1
+#: .\templates\partials\result_pill.html:1
+msgid "Lost"
+msgstr "خسارة"
+
+#: .\auctions\templates\auctions\dashboard.html:94
+#: .\auctions\templates\auctions\dashboard.html:291
+msgid "You have not placed any bids yet."
+msgstr "لم تقدّم أي مزايدة بعد."
+
+#: .\auctions\templates\auctions\dashboard.html:94
+#: .\auctions\templates\auctions\dashboard.html:291
+msgid "Find something you like and place your first bid."
+msgstr "ابحث عن شيء يعجبك وقدّم أول مزايدة لك."
+
+#: .\auctions\templates\auctions\dashboard.html:94
+#: .\auctions\templates\auctions\dashboard.html:291
+#: .\auctions\templates\auctions\dashboard.html:316
+#: .\auctions\templates\auctions\dashboard.html:348
+#: .\auctions\templates\auctions\results.html:91
+#: .\templates\partials\guestbar.html:39
+msgid "Browse auctions"
+msgstr "تصفّح المزادات"
+
+#: .\auctions\templates\auctions\dashboard.html:100
+#: .\auctions\templates\auctions\dashboard.html:295
+msgid "Ending soon"
+msgstr "تنتهي قريباً"
+
+#: .\auctions\templates\auctions\dashboard.html:100
+msgid "View all"
+msgstr "عرض الكل"
+
+#: .\auctions\templates\auctions\dashboard.html:122 .\auctions\views.py:478
+#: .\templates\partials\sidebar.html:25 .\templates\partials\tabbar.html:7
+msgid "Users"
+msgstr "المستخدمون"
+
+#: .\auctions\templates\auctions\dashboard.html:126
+msgid "User management"
+msgstr "إدارة المستخدمين"
+
+#: .\auctions\templates\auctions\dashboard.html:126
+#: .\auctions\templates\auctions\dashboard.html:177
+msgid "results"
+msgstr "نتيجة"
+
+#: .\auctions\templates\auctions\dashboard.html:127
+msgid "Show"
+msgstr "عرض"
+
+#: .\auctions\templates\auctions\dashboard.html:128
+#: .\auctions\templates\auctions\dashboard.html:140
+#: .\auctions\templates\auctions\dashboard.html:149
+#: .\auctions\templates\auctions\dashboard.html:193
+msgid "All"
+msgstr "الكل"
+
+#: .\auctions\templates\auctions\dashboard.html:135
+msgid "Name, username, email or phone"
+msgstr "الاسم أو اسم المستخدم أو البريد أو الهاتف"
+
+#: .\auctions\templates\auctions\dashboard.html:138
+#: .\auctions\templates\auctions\dashboard.html:390
+#: .\templates\partials\user_rows.html:28
+msgid "Role"
+msgstr "الدور"
+
+#: .\auctions\templates\auctions\dashboard.html:147
+#: .\auctions\templates\auctions\dashboard.html:191
+#: .\auctions\templates\auctions\dashboard.html:259
+#: .\templates\partials\listing_rows.html:25
+#: .\templates\partials\my_bids.html:20 .\templates\partials\user_rows.html:29
+msgid "Status"
+msgstr "الحالة"
+
+#: .\auctions\templates\auctions\dashboard.html:151
+#: .\templates\partials\user_rows.html:15
+#: .\templates\partials\user_rows.html:47
+msgid "Disabled"
+msgstr "معطّل"
+
+#: .\auctions\templates\auctions\dashboard.html:155
+msgid "Sort by"
+msgstr "الترتيب حسب"
+
+#: .\auctions\templates\auctions\dashboard.html:157
+msgid "Newest"
+msgstr "الأحدث"
+
+#: .\auctions\templates\auctions\dashboard.html:158
+msgid "Oldest"
+msgstr "الأقدم"
+
+#: .\auctions\templates\auctions\dashboard.html:159
+#: .\auctions\templates\auctions\dashboard.html:259
+msgid "Name"
+msgstr "الاسم"
+
+#: .\auctions\templates\auctions\dashboard.html:160
+msgid "Most bids"
+msgstr "الأكثر مزايدات"
+
+#: .\auctions\templates\auctions\dashboard.html:161
+msgid "Most listings"
+msgstr "الأكثر إعلانات"
+
+#: .\auctions\templates\auctions\dashboard.html:167
+#: .\auctions\templates\auctions\dashboard.html:203
+#: .\auctions\templates\auctions\home.html:76
+#: .\templates\partials\my_bids.html:35 .\templates\partials\pager.html:2
+msgid "Pages"
+msgstr "الصفحات"
+
+#: .\auctions\templates\auctions\dashboard.html:168
+#: .\auctions\templates\auctions\dashboard.html:204
+msgid "Load more"
+msgstr "تحميل المزيد"
+
+#: .\auctions\templates\auctions\dashboard.html:173
+#: .\auctions\templates\auctions\dashboard.html:393 .\auctions\views.py:480
+#: .\templates\partials\sidebar.html:26 .\templates\partials\tabbar.html:8
+#: .\templates\partials\user_rows.html:32
+msgid "Listings"
+msgstr "الإعلانات"
+
+#: .\auctions\templates\auctions\dashboard.html:177
+msgid "Listing moderation"
+msgstr "مراجعة الإعلانات"
+
+#: .\auctions\templates\auctions\dashboard.html:181
+msgid "Title or seller"
+msgstr "العنوان أو البائع"
+
+#: .\auctions\templates\auctions\dashboard.html:194
+#: .\auctions\templates\auctions\landing.html:88
+#: .\auctions\templates\auctions\landing.html:212 .\auctions\views.py:109
+#: .\templates\partials\auction_card.html:8
+#: .\templates\partials\status_pill.html:1
+msgid "Live"
+msgstr "مباشر"
+
+#: .\auctions\templates\auctions\dashboard.html:195 .\auctions\views.py:110
+#: .\templates\partials\auction_card.html:10
+#: .\templates\partials\status_pill.html:1
+msgid "Upcoming"
+msgstr "قريباً"
+
+#: .\auctions\templates\auctions\dashboard.html:196
+#: .\auctions\templates\auctions\dashboard.html:336
+#: .\auctions\templates\auctions\item_detail.html:77
+#: .\auctions\templates\auctions\results.html:29
+#: .\templates\partials\bid_status.html:1
+msgid "Ended"
+msgstr "انتهى"
+
+#: .\auctions\templates\auctions\dashboard.html:209 .\auctions\views.py:482
+#: .\templates\partials\sidebar.html:27 .\templates\partials\tabbar.html:9
+msgid "Reports"
+msgstr "البلاغات"
+
+#: .\auctions\templates\auctions\dashboard.html:215 .\auctions\views.py:484
+#: .\templates\partials\sidebar.html:28
+msgid "Exchange rate"
+msgstr "سعر الصرف"
+
+#: .\auctions\templates\auctions\dashboard.html:221
+msgid "Current rate"
+msgstr "السعر الحالي"
+
+#: .\auctions\templates\auctions\dashboard.html:225
+#, python-format
+msgid "Last changed by %(name)s on %(when)s."
+msgstr "آخر تغيير بواسطة %(name)s في %(when)s."
+
+#: .\auctions\templates\auctions\dashboard.html:232
+msgid "Update rate"
+msgstr "تحديث السعر"
+
+#: .\auctions\templates\auctions\dashboard.html:234
+msgid "Prices are stored in US dollars, so changing the rate only changes how amounts are shown to IQD users."
+msgstr "تُحفظ الأسعار بالدولار الأمريكي، لذا فإن تغيير السعر يغيّر فقط طريقة عرض المبالغ لمستخدمي الدينار."
+
+#: .\auctions\templates\auctions\dashboard.html:250
+#: .\auctions\templates\auctions\item_detail.html:68
+#: .\auctions\templates\auctions\item_detail.html:157 .\auctions\views.py:158
+#: .\templates\partials\auction_card.html:36
+#, python-format
+msgid "%(counter)s bid"
+msgid_plural "%(counter)s bids"
+msgstr[0] "%(counter)s مزايدة"
+msgstr[1] "%(counter)s مزايدة"
+msgstr[2] "%(counter)s مزايدة"
+msgstr[3] "%(counter)s مزايدات"
+msgstr[4] "%(counter)s مزايدة"
+msgstr[5] "%(counter)s مزايدة"
+
+#: .\auctions\templates\auctions\dashboard.html:250
+#, python-format
+msgid "%(counter)s bidder"
+msgid_plural "%(counter)s bidders"
+msgstr[0] "%(counter)s مزايد"
+msgstr[1] "%(counter)s مزايد"
+msgstr[2] "%(counter)s مزايد"
+msgstr[3] "%(counter)s مزايدين"
+msgstr[4] "%(counter)s مزايداً"
+msgstr[5] "%(counter)s مزايد"
+
+#: .\auctions\templates\auctions\dashboard.html:253
+#: .\auctions\templates\auctions\dashboard.html:259
+msgid "Last bid"
+msgstr "آخر مزايدة"
+
+#: .\auctions\templates\auctions\dashboard.html:253
+#: .\auctions\templates\auctions\dashboard.html:259
+msgid "Start price"
+msgstr "السعر الابتدائي"
+
+#: .\auctions\templates\auctions\dashboard.html:259
+msgid "Bidders"
+msgstr "المزايدون"
+
+#: .\auctions\templates\auctions\dashboard.html:259
+msgid "Start date"
+msgstr "تاريخ البدء"
+
+#: .\auctions\templates\auctions\dashboard.html:259
+msgid "End date"
+msgstr "تاريخ الانتهاء"
+
+#: .\auctions\templates\auctions\dashboard.html:259
+#: .\templates\partials\listing_rows.html:28
+#: .\templates\partials\my_bids.html:20 .\templates\partials\user_rows.html:33
+msgid "Action"
+msgstr "إجراء"
+
+#: .\auctions\templates\auctions\dashboard.html:271
+#: .\auctions\templates\auctions\home.html:57
+#: .\auctions\templates\auctions\results.html:4
+#: .\auctions\templates\auctions\results.html:5
+#: .\auctions\templates\auctions\results.html:51
+#: .\templates\partials\sidebar.html:36 .\templates\partials\sidebar.html:43
+#: .\templates\partials\tabbar.html:14 .\templates\partials\tabbar.html:19
+msgid "Results"
+msgstr "النتائج"
+
+#: .\auctions\templates\auctions\dashboard.html:278
+msgid "You have not listed any items yet."
+msgstr "لم تعرض أي سلعة بعد."
+
+#: .\auctions\templates\auctions\dashboard.html:278
+msgid "Publish your first listing in four short steps."
+msgstr "انشر أول إعلان لك في أربع خطوات قصيرة."
+
+#: .\auctions\templates\auctions\dashboard.html:278
+msgid "Create your first listing"
+msgstr "أنشئ أول إعلان لك"
+
+#: .\auctions\templates\auctions\dashboard.html:286 .\auctions\views.py:494
+#: .\templates\partials\sidebar.html:40 .\templates\partials\tabbar.html:18
+msgid "My bids"
+msgstr "مزايداتي"
+
+#: .\auctions\templates\auctions\dashboard.html:302 .\auctions\views.py:496
+#: .\templates\partials\sidebar.html:42
+msgid "Won auctions"
+msgstr "المزادات التي فزت بها"
+
+#: .\auctions\templates\auctions\dashboard.html:314
+msgid "All results"
+msgstr "كل النتائج"
+
+#: .\auctions\templates\auctions\dashboard.html:316
+msgid "You have not won an auction yet."
+msgstr "لم تفز بأي مزاد بعد."
+
+#: .\auctions\templates\auctions\dashboard.html:316
+msgid "Auctions you win will appear here with their final price."
+msgstr "ستظهر هنا المزادات التي تفوز بها مع سعرها النهائي."
+
+#: .\auctions\templates\auctions\dashboard.html:323
+#: .\auctions\templates\auctions\landing.html:147 .\auctions\views.py:498
+#: .\templates\partials\sidebar.html:41 .\templates\partials\tabbar.html:17
+msgid "Watchlist"
+msgstr "قائمة المتابعة"
+
+#: .\auctions\templates\auctions\dashboard.html:335
+#: .\auctions\templates\auctions\item_detail.html:82
+#: .\templates\partials\auction_card.html:32
+msgid "Starts in"
+msgstr "يبدأ بعد"
+
+#: .\auctions\templates\auctions\dashboard.html:342
+msgid "Remove from watchlist"
+msgstr "إزالة من قائمة المتابعة"
+
+#: .\auctions\templates\auctions\dashboard.html:348
+msgid "Your watchlist is empty."
+msgstr "قائمة المتابعة فارغة."
+
+#: .\auctions\templates\auctions\dashboard.html:348
+msgid "Tap the heart on an auction to follow it here."
+msgstr "اضغط على القلب في أي مزاد لمتابعته هنا."
+
+#: .\auctions\templates\auctions\dashboard.html:356 .\auctions\views.py:473
+#: .\templates\base.html:50 .\templates\partials\notifications.html:5
+#: .\templates\partials\sidebar.html:29 .\templates\partials\sidebar.html:37
+#: .\templates\partials\sidebar.html:44 .\templates\settings.html:66
+#: .\templates\settings.html:70
+msgid "Notifications"
+msgstr "الإشعارات"
+
+#: .\auctions\templates\auctions\dashboard.html:372
+#: .\auctions\templates\auctions\item_detail.html:208
+#: .\templates\partials\confirm.html:12
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: .\auctions\templates\auctions\dashboard.html:380
+msgid "User details"
+msgstr "تفاصيل المستخدم"
+
+#: .\auctions\templates\auctions\dashboard.html:381
+#: .\auctions\templates\auctions\dashboard.html:395
+#: .\auctions\templates\auctions\item_detail.html:184
+#: .\auctions\templates\auctions\item_detail.html:198
+#: .\templates\partials\auction_filters.html:6
+#: .\templates\partials\guestbar.html:34 .\templates\partials\toasts.html:8
+msgid "Close"
+msgstr "إغلاق"
+
+#: .\auctions\templates\auctions\dashboard.html:388
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: .\auctions\templates\auctions\dashboard.html:391
+#: .\templates\partials\user_rows.html:30
+msgid "Joined"
+msgstr "تاريخ الانضمام"
+
+#: .\auctions\templates\auctions\home.html:5
+#: .\auctions\templates\auctions\home.html:6
+#: .\auctions\templates\auctions\item_detail.html:8
+#: .\auctions\templates\auctions\item_detail.html:13
+#: .\templates\partials\guestbar.html:11 .\templates\partials\sidebar.html:33
+#: .\templates\partials\sidebar.html:39 .\templates\partials\tabbar.html:12
+#: .\templates\partials\tabbar.html:16
+msgid "Auctions"
+msgstr "المزادات"
+
+#: .\auctions\templates\auctions\home.html:6
+msgid "Home"
+msgstr "الرئيسية"
+
+#: .\auctions\templates\auctions\home.html:14
+#: .\auctions\templates\auctions\home.html:36
+msgid "Search auctions"
+msgstr "ابحث في المزادات"
+
+#: .\auctions\templates\auctions\home.html:26
+msgid "Browse items, follow the countdown and place your bid."
+msgstr "تصفّح السلع، تابع العدّ التنازلي، وقدّم مزايدتك."
+
+#: .\auctions\templates\auctions\home.html:41
+#: .\templates\partials\auction_filters.html:5
+msgid "Filters"
+msgstr "التصفية"
+
+#: .\auctions\templates\auctions\home.html:59
+#, python-format
+msgid "%(counter)s auction"
+msgid_plural "%(counter)s auctions"
+msgstr[0] "%(counter)s مزاد"
+msgstr[1] "%(counter)s مزاد"
+msgstr[2] "%(counter)s مزاد"
+msgstr[3] "%(counter)s مزادات"
+msgstr[4] "%(counter)s مزاداً"
+msgstr[5] "%(counter)s مزاد"
+
+#: .\auctions\templates\auctions\home.html:61
+msgid "Remove filter"
+msgstr "إزالة عامل التصفية"
+
+#: .\auctions\templates\auctions\home.html:63
+#: .\auctions\templates\auctions\home.html:83
+#: .\templates\partials\listing_rows.html:49
+#: .\templates\partials\user_rows.html:60
+msgid "Clear filters"
+msgstr "مسح عوامل التصفية"
+
+#: .\auctions\templates\auctions\home.html:78
+#: .\templates\partials\my_bids.html:37 .\templates\partials\pager.html:4
+#, python-format
+msgid "Page %(number)s of %(total)s"
+msgstr "صفحة %(number)s من %(total)s"
+
+#: .\auctions\templates\auctions\home.html:83
+msgid "No auctions match your search."
+msgstr "لا توجد مزادات تطابق بحثك."
+
+#: .\auctions\templates\auctions\home.html:83
+msgid "Try other words or remove a filter."
+msgstr "جرّب كلمات أخرى أو أزل أحد عوامل التصفية."
+
+#: .\auctions\templates\auctions\home.html:87
+msgid "There are no live auctions yet."
+msgstr "لا توجد مزادات حالية بعد."
+
+#: .\auctions\templates\auctions\home.html:87
+msgid "New listings appear here as soon as sellers publish them."
+msgstr "تظهر الإعلانات الجديدة هنا فور نشرها من البائعين."
+
+#: .\auctions\templates\auctions\item_detail.html:7
+msgid "Auction details"
+msgstr "تفاصيل المزاد"
+
+#: .\auctions\templates\auctions\item_detail.html:12 .\templates\base.html:37
+msgid "Breadcrumb"
+msgstr "مسار التنقل"
+
+#: .\auctions\templates\auctions\item_detail.html:21
+msgid "carousel"
+msgstr "معرض صور"
+
+#: .\auctions\templates\auctions\item_detail.html:23
+#, python-format
+msgid "photo %(n)s"
+msgstr "الصورة %(n)s"
+
+#: .\auctions\templates\auctions\item_detail.html:30
+#: .\auctions\templates\auctions\item_detail.html:33
+#, python-format
+msgid "Show photo %(n)s"
+msgstr "عرض الصورة %(n)s"
+
+#: .\auctions\templates\auctions\item_detail.html:51
+#: .\templates\partials\auction_card.html:17
+msgid "Watch"
+msgstr "متابعة"
+
+#: .\auctions\templates\auctions\item_detail.html:69
+msgid "You are the highest bidder"
+msgstr "أنت صاحب أعلى مزايدة"
+
+#: .\auctions\templates\auctions\item_detail.html:76
+#: .\auctions\templates\auctions\landing.html:98
+#: .\auctions\templates\auctions\landing.html:219
+msgid "Ends in"
+msgstr "ينتهي بعد"
+
+#: .\auctions\templates\auctions\item_detail.html:90
+msgid "Bidding has closed."
+msgstr "انتهت المزايدة."
+
+#: .\auctions\templates\auctions\item_detail.html:93
+msgid "Log in to place a bid"
+msgstr "سجّل الدخول لتقديم مزايدة"
+
+#: .\auctions\templates\auctions\item_detail.html:95
+msgid "This is your listing. You cannot bid on your own item."
+msgstr "هذا إعلانك. لا يمكنك المزايدة على سلعتك."
+
+#: .\auctions\templates\auctions\item_detail.html:97
+msgid "Administrators cannot place bids."
+msgstr "لا يمكن للمديرين تقديم مزايدات."
+
+#: .\auctions\templates\auctions\item_detail.html:100
+msgid "Bidding opens when the auction starts."
+msgstr "تبدأ المزايدة عند بدء المزاد."
+
+#: .\auctions\templates\auctions\item_detail.html:105
+msgid "Congratulations! You won this auction."
+msgstr "تهانينا! لقد فزت بهذا المزاد."
+
+#: .\auctions\templates\auctions\item_detail.html:105
+msgid "Your item has been sold."
+msgstr "تم بيع سلعتك."
+
+#: .\auctions\templates\auctions\item_detail.html:105
+msgid "This auction has closed."
+msgstr "انتهى هذا المزاد."
+
+#: .\auctions\templates\auctions\item_detail.html:106
+#: .\auctions\templates\auctions\results.html:29
+#: .\auctions\templates\auctions\results.html:74
+#: .\auctions\templates\auctions\results.html:114
+msgid "Winner"
+msgstr "الفائز"
+
+#: .\auctions\templates\auctions\item_detail.html:106
+#: .\auctions\templates\auctions\results.html:29
+#: .\auctions\templates\auctions\results.html:74
+#: .\auctions\templates\auctions\results.html:114
+msgid "Final price"
+msgstr "السعر النهائي"
+
+#: .\auctions\templates\auctions\item_detail.html:108
+msgid "Contact the winner"
+msgstr "تواصل مع الفائز"
+
+#: .\auctions\templates\auctions\item_detail.html:114
+msgid "This auction ended without any bids, so there is no winner."
+msgstr "انتهى هذا المزاد دون أي مزايدات، لذلك لا يوجد فائز."
+
+#: .\auctions\templates\auctions\item_detail.html:116
+msgid "This listing was removed by an administrator."
+msgstr "حذف أحد المديرين هذا الإعلان."
+
+#: .\auctions\templates\auctions\item_detail.html:118
+msgid "Bidding has closed. The result will appear here in a moment."
+msgstr "انتهت المزايدة. ستظهر النتيجة هنا بعد لحظات."
+
+#: .\auctions\templates\auctions\item_detail.html:125
+#: .\auctions\templates\auctions\item_detail.html:216
+#: .\templates\partials\notifications.html:30
+msgid "Remove listing"
+msgstr "حذف الإعلان"
+
+#: .\auctions\templates\auctions\item_detail.html:133
+msgid "Report"
+msgstr "إبلاغ"
+
+#: .\auctions\templates\auctions\item_detail.html:141
+msgid "Description"
+msgstr "الوصف"
+
+#: .\auctions\templates\auctions\item_detail.html:146
+#: .\templates\partials\user_actions.html:9
+msgid "Details"
+msgstr "التفاصيل"
+
+#: .\auctions\templates\auctions\item_detail.html:157
+msgid "Bid history"
+msgstr "سجل المزايدات"
+
+#: .\auctions\templates\auctions\item_detail.html:158
+msgid "No bids yet. Be the first to bid."
+msgstr "لا توجد مزايدات بعد. كن أول من يزايد."
+
+#: .\auctions\templates\auctions\item_detail.html:178
+#: .\auctions\templates\auctions\item_detail.html:183
+#: .\templates\partials\bid_form.html:15
+msgid "Place bid"
+msgstr "قدّم مزايدة"
+
+#: .\auctions\templates\auctions\item_detail.html:197
+msgid "Report this listing"
+msgstr "الإبلاغ عن هذا الإعلان"
+
+#: .\auctions\templates\auctions\item_detail.html:200
+msgid "Tell the administrators what is wrong. They will review the listing."
+msgstr "أخبر المديرين بالمشكلة، وسيراجعون الإعلان."
+
+#: .\auctions\templates\auctions\item_detail.html:207
+msgid "Send report"
+msgstr "إرسال البلاغ"
+
+#: .\auctions\templates\auctions\item_detail.html:216
+msgid "Remove this listing? It will be hidden from everyone and will not get a winner."
+msgstr "حذف هذا الإعلان؟ سيُخفى عن الجميع ولن يكون له فائز."
+
+#: .\auctions\templates\auctions\item_detail.html:216
+#: .\templates\partials\listing_actions.html:7
+#: .\templates\partials\uploader.html:17
+msgid "Remove"
+msgstr "حذف"
+
+#: .\auctions\templates\auctions\landing.html:7
+#: .\auctions\templates\auctions\landing.html:67
+msgid "Bid on what you love. Sell what you don't need."
+msgstr "زايد على ما يعجبك، وبِع ما لا تحتاجه."
+
+#: .\auctions\templates\auctions\landing.html:8
+#: .\auctions\templates\auctions\landing.html:68
+msgid "Mazadak is a live online auction platform: real-time bids, a clear countdown on every item, and prices in US dollars or Iraqi dinars."
+msgstr "مزادك منصة مزادات إلكترونية مباشرة: مزايدات لحظية، وعدّ تنازلي واضح لكل سلعة، وأسعار بالدولار الأمريكي أو الدينار العراقي."
+
+#: .\auctions\templates\auctions\landing.html:15 .\templates\base.html:22
+msgid "Skip to content"
+msgstr "انتقل إلى المحتوى"
+
+#: .\auctions\templates\auctions\landing.html:21
+#: .\auctions\templates\auctions\landing.html:300 .\templates\base.html:8
+#: .\templates\base.html:32 .\templates\partials\guestbar.html:8
+#: .\templates\partials\sidebar.html:7
+#: .\templates\registration\auth_base.html:12
+msgid "Mazadak"
+msgstr "مزادك"
+
+#: .\auctions\templates\auctions\landing.html:23
+msgid "Main"
+msgstr "الرئيسية"
+
+#: .\auctions\templates\auctions\landing.html:24
+#: .\auctions\templates\auctions\landing.html:48
+#: .\auctions\templates\auctions\landing.html:130
+msgid "Features"
+msgstr "المزايا"
+
+#: .\auctions\templates\auctions\landing.html:25
+#: .\auctions\templates\auctions\landing.html:49
+#: .\auctions\templates\auctions\landing.html:173
+#: .\auctions\templates\auctions\landing.html:176
+#: .\auctions\templates\auctions\landing.html:307
+msgid "How it works"
+msgstr "كيف يعمل"
+
+#: .\auctions\templates\auctions\landing.html:27
+#: .\auctions\templates\auctions\landing.html:51
+#: .\auctions\templates\auctions\landing.html:121
+#: .\auctions\templates\auctions\landing.html:238
+#: .\auctions\templates\auctions\landing.html:306
+msgid "Categories"
+msgstr "الفئات"
+
+#: .\auctions\templates\auctions\landing.html:28
+#: .\auctions\templates\auctions\landing.html:52
+#: .\auctions\templates\auctions\landing.html:271
+#: .\auctions\templates\auctions\landing.html:308
+msgid "FAQ"
+msgstr "الأسئلة الشائعة"
+
+#: .\auctions\templates\auctions\landing.html:40
+#: .\auctions\templates\auctions\landing.html:55
+#: .\auctions\templates\auctions\landing.html:76
+#: .\auctions\templates\auctions\landing.html:290
+#: .\auctions\templates\auctions\landing.html:312
+#: .\templates\partials\guestbar.html:21 .\templates\partials\guestbar.html:38
+#: .\templates\registration\login.html:4 .\templates\registration\login.html:9
+#: .\templates\registration\login.html:23
+#: .\templates\registration\password_reset_complete.html:11
+#: .\templates\registration\register.html:9
+#: .\templates\registration\register.html:82
+msgid "Log in"
+msgstr "تسجيل الدخول"
+
+#: .\auctions\templates\auctions\landing.html:41
+#: .\auctions\templates\auctions\landing.html:54
+#: .\auctions\templates\auctions\landing.html:289
+#: .\auctions\templates\auctions\landing.html:313
+#: .\templates\registration\login.html:25
+msgid "Create an account"
+msgstr "إنشاء حساب"
+
+#: .\auctions\templates\auctions\landing.html:42
+msgid "Toggle navigation"
+msgstr "إظهار القائمة"
+
+#: .\auctions\templates\auctions\landing.html:56
+#: .\auctions\templates\auctions\landing.html:72
+#: .\auctions\templates\auctions\landing.html:291
+#: .\auctions\templates\auctions\landing.html:315
+#: .\templates\registration\login.html:26
+msgid "Browse as guest"
+msgstr "تصفّح كضيف"
+
+#: .\auctions\templates\auctions\landing.html:66
+msgid "Online auctions in Iraq"
+msgstr "مزادات إلكترونية في العراق"
+
+#: .\auctions\templates\auctions\landing.html:70
+msgid "Get started for free"
+msgstr "ابدأ مجاناً"
+
+#: .\auctions\templates\auctions\landing.html:76
+#: .\templates\registration\register.html:82
+msgid "Already have an account?"
+msgstr "لديك حساب بالفعل؟"
+
+#: .\auctions\templates\auctions\landing.html:91
+msgid "Classic wristwatch"
+msgstr "ساعة يد كلاسيكية"
+
+#: .\auctions\templates\auctions\landing.html:94
+#: .\auctions\templates\auctions\landing.html:218
+msgid "Current bid"
+msgstr "المزايدة الحالية"
+
+#: .\auctions\templates\auctions\landing.html:102
+msgid "Place a bid"
+msgstr "قدّم مزايدة"
+
+#: .\auctions\templates\auctions\landing.html:111
+msgid "You're the highest bidder"
+msgstr "أنت صاحب أعلى مزايدة"
+
+#: .\auctions\templates\auctions\landing.html:111
+#: .\auctions\templatetags\money.py:76
+msgid "Just now"
+msgstr "الآن"
+
+#: .\auctions\templates\auctions\landing.html:118
+msgid "Members"
+msgstr "الأعضاء"
+
+#: .\auctions\templates\auctions\landing.html:120
+msgid "Bids placed"
+msgstr "المزايدات"
+
+#: .\auctions\templates\auctions\landing.html:131
+msgid "Everything an auction needs"
+msgstr "كل ما يحتاجه المزاد"
+
+#: .\auctions\templates\auctions\landing.html:132
+msgid "Built for buyers and sellers, from the first bid to the final result."
+msgstr "مصمّم للمشترين والبائعين، من أول مزايدة حتى النتيجة النهائية."
+
+#: .\auctions\templates\auctions\landing.html:137
+msgid "Real-time bidding"
+msgstr "مزايدة لحظية"
+
+#: .\auctions\templates\auctions\landing.html:138
+msgid "The price and bid count update live on the item page, without refreshing."
+msgstr "يتحدّث السعر وعدد المزايدات مباشرة في صفحة السلعة دون إعادة تحميل."
+
+#: .\auctions\templates\auctions\landing.html:142
+msgid "Countdown on every item"
+msgstr "عدّ تنازلي لكل سلعة"
+
+#: .\auctions\templates\auctions\landing.html:143
+msgid "Know exactly when an auction opens and closes, in Baghdad time."
+msgstr "اعرف بالضبط متى يفتح المزاد ومتى يُغلق، بتوقيت بغداد."
+
+#: .\auctions\templates\auctions\landing.html:148
+msgid "Follow items you like and come back before they close."
+msgstr "تابع السلع التي تعجبك وعُد إليها قبل الإغلاق."
+
+#: .\auctions\templates\auctions\landing.html:152
+msgid "Instant notifications"
+msgstr "إشعارات فورية"
+
+#: .\auctions\templates\auctions\landing.html:153
+msgid "Get notified when someone outbids you, when you win, or when your item sells."
+msgstr "يصلك إشعار عندما يتجاوز أحدٌ مزايدتك، أو عندما تفوز، أو عندما تُباع سلعتك."
+
+#: .\auctions\templates\auctions\landing.html:157
+msgid "Dollars or dinars"
+msgstr "دولار أو دينار"
+
+#: .\auctions\templates\auctions\landing.html:158
+msgid "See every price in USD or IQD at the exchange rate set by the administrator."
+msgstr "اعرض كل الأسعار بالدولار أو بالدينار العراقي حسب سعر الصرف الذي يحدده المدير."
+
+#: .\auctions\templates\auctions\landing.html:162
+msgid "Safe and moderated"
+msgstr "آمن ومراقَب"
+
+#: .\auctions\templates\auctions\landing.html:163
+msgid "Report any suspicious listing; administrators review reports and remove violations."
+msgstr "بلّغ عن أي إعلان مريب، ويراجع المديرون البلاغات ويحذفون المخالفات."
+
+#: .\auctions\templates\auctions\landing.html:174
+msgid "Three steps, either way"
+msgstr "ثلاث خطوات فقط"
+
+#: .\auctions\templates\auctions\landing.html:177
+msgid "For buyers"
+msgstr "للمشترين"
+
+#: .\auctions\templates\auctions\landing.html:178
+msgid "For sellers"
+msgstr "للبائعين"
+
+#: .\auctions\templates\auctions\landing.html:181
+msgid "Create a free account"
+msgstr "أنشئ حساباً مجانياً"
+
+#: .\auctions\templates\auctions\landing.html:181
+msgid "Sign up as a buyer in under a minute."
+msgstr "سجّل كمشترٍ في أقل من دقيقة."
+
+#: .\auctions\templates\auctions\landing.html:182
+msgid "Find an item and bid"
+msgstr "اختر سلعة وزايد"
+
+#: .\auctions\templates\auctions\landing.html:182
+msgid "Bid at least the minimum increment above the current price."
+msgstr "زايد بالحد الأدنى للزيادة على الأقل فوق السعر الحالي."
+
+#: .\auctions\templates\auctions\landing.html:183
+msgid "Win when the clock hits zero"
+msgstr "اربح عند انتهاء الوقت"
+
+#: .\auctions\templates\auctions\landing.html:183
+msgid "The highest bid when the auction closes wins the item."
+msgstr "أعلى مزايدة عند إغلاق المزاد تفوز بالسلعة."
+
+#: .\auctions\templates\auctions\landing.html:186
+msgid "Sign up as a seller"
+msgstr "سجّل كبائع"
+
+#: .\auctions\templates\auctions\landing.html:186
+msgid "Choose the seller account type when you create your account."
+msgstr "اختر نوع الحساب «بائع» عند إنشاء حسابك."
+
+#: .\auctions\templates\auctions\landing.html:187
+msgid "List your item"
+msgstr "أضف سلعتك"
+
+#: .\auctions\templates\auctions\landing.html:187
+msgid "Add photos, a starting price, a minimum increment and the auction times."
+msgstr "أضف الصور والسعر الابتدائي والحد الأدنى للزيادة وموعد المزاد."
+
+#: .\auctions\templates\auctions\landing.html:188
+msgid "Follow your sales"
+msgstr "تابع مبيعاتك"
+
+#: .\auctions\templates\auctions\landing.html:188
+msgid "Watch the bids come in and see the final result on your dashboard."
+msgstr "تابع وصول المزايدات وشاهد النتيجة النهائية في لوحة التحكم."
+
+#: .\auctions\templates\auctions\landing.html:199
+msgid "Live right now"
+msgstr "مباشر الآن"
+
+#: .\auctions\templates\auctions\landing.html:200
+msgid "A few of the auctions open for bidding at this moment."
+msgstr "بعض المزادات المفتوحة للمزايدة في هذه اللحظة."
+
+#: .\auctions\templates\auctions\landing.html:202
+msgid "View all auctions"
+msgstr "عرض كل المزادات"
+
+#: .\auctions\templates\auctions\landing.html:228
+msgid "No live auctions at the moment. Check back soon."
+msgstr "لا توجد مزادات مباشرة حالياً، عُد قريباً."
+
+#: .\auctions\templates\auctions\landing.html:239
+msgid "Browse by category"
+msgstr "تصفّح حسب الفئة"
+
+#: .\auctions\templates\auctions\landing.html:246
+msgid "open"
+msgstr "مفتوح"
+
+#: .\auctions\templates\auctions\landing.html:258
+msgid "Have something to sell?"
+msgstr "لديك شيء تبيعه؟"
+
+#: .\auctions\templates\auctions\landing.html:259
+msgid "List it in minutes and let buyers compete for it."
+msgstr "اعرضه خلال دقائق ودع المشترين يتنافسون عليه."
+
+#: .\auctions\templates\auctions\landing.html:261
+msgid "Start selling"
+msgstr "ابدأ البيع"
+
+#: .\auctions\templates\auctions\landing.html:272
+msgid "Frequently asked questions"
+msgstr "الأسئلة الشائعة"
+
+#: .\auctions\templates\auctions\landing.html:275
+msgid "Do I need an account to browse?"
+msgstr "هل أحتاج حساباً للتصفح؟"
+
+#: .\auctions\templates\auctions\landing.html:275
+msgid "No. You can browse every auction as a guest. You need an account to bid, follow items or sell."
+msgstr "لا، يمكنك تصفّح كل المزادات كضيف. تحتاج حساباً للمزايدة أو المتابعة أو البيع."
+
+#: .\auctions\templates\auctions\landing.html:276
+msgid "How do I know if I won?"
+msgstr "كيف أعرف أنني فزت؟"
+
+#: .\auctions\templates\auctions\landing.html:276
+msgid "When the auction closes, the highest bidder wins. You get a notification and the result appears on your dashboard and the results page."
+msgstr "عند إغلاق المزاد يفوز صاحب أعلى مزايدة، ويصلك إشعار وتظهر النتيجة في لوحة التحكم وصفحة النتائج."
+
+#: .\auctions\templates\auctions\landing.html:277
+msgid "Can I bid on my own item?"
+msgstr "هل أستطيع المزايدة على سلعتي؟"
+
+#: .\auctions\templates\auctions\landing.html:277
+msgid "No. Sellers cannot bid on their own listings, which keeps every auction fair."
+msgstr "لا، لا يمكن للبائع المزايدة على إعلاناته، وهذا يحافظ على عدالة كل مزاد."
+
+#: .\auctions\templates\auctions\landing.html:278
+msgid "Which currencies are supported?"
+msgstr "ما العملات المدعومة؟"
+
+#: .\auctions\templates\auctions\landing.html:278
+msgid "Prices are shown in US dollars or Iraqi dinars. Pick your currency in your profile."
+msgstr "تُعرض الأسعار بالدولار الأمريكي أو الدينار العراقي، واختر عملتك من ملفك الشخصي."
+
+#: .\auctions\templates\auctions\landing.html:286
+msgid "Ready for your first auction?"
+msgstr "جاهز لأول مزاد؟"
+
+#: .\auctions\templates\auctions\landing.html:287
+msgid "Join Mazadak today, or take a look around first."
+msgstr "انضم إلى Mazadak اليوم، أو ألقِ نظرة أولاً."
+
+#: .\auctions\templates\auctions\landing.html:301
+msgid "A live online auction platform."
+msgstr "منصة مزادات إلكترونية مباشرة."
+
+#: .\auctions\templates\auctions\landing.html:304
+msgid "Platform"
+msgstr "المنصة"
+
+#: .\auctions\templates\auctions\landing.html:311
+#: .\templates\registration\login.html:8
+#: .\templates\registration\register.html:8 .\templates\settings.html:14
+msgid "Account"
+msgstr "الحساب"
+
+#: .\auctions\templates\auctions\landing.html:314
+#: .\templates\registration\login.html:21
+msgid "Forgot your password?"
+msgstr "نسيت كلمة المرور؟"
+
+#: .\auctions\templates\auctions\landing.html:319
+msgid "All rights reserved."
+msgstr "جميع الحقوق محفوظة."
+
+#: .\auctions\templates\auctions\landing.html:320
+msgid "Graduation project"
+msgstr "مشروع تخرج"
+
+#: .\auctions\templates\auctions\results.html:6
+msgid "Auction results"
+msgstr "نتائج المزادات"
+
+#: .\auctions\templates\auctions\results.html:10
+msgid "Ended auctions with their winner and final price."
+msgstr "المزادات المنتهية مع الفائز والسعر النهائي."
+
+#: .\auctions\templates\auctions\results.html:21
+#: .\auctions\templates\auctions\results.html:35
+#: .\auctions\templates\auctions\results.html:106
+#: .\auctions\templates\auctions\results.html:123
+#: .\templates\partials\result_pill.html:1
+#: .\templates\partials\status_pill.html:1
+msgid "Result pending"
+msgstr "بانتظار النتيجة"
+
+#: .\auctions\templates\auctions\results.html:29
+#: .\auctions\templates\auctions\results.html:74
+#: .\auctions\templates\auctions\results.html:114
+#: .\templates\partials\listing_rows.html:22
+#: .\templates\partials\my_bids.html:20
+msgid "Item"
+msgstr "السلعة"
+
+#: .\auctions\templates\auctions\results.html:45
+msgid "No auctions have ended yet."
+msgstr "لم ينتهِ أي مزاد بعد."
+
+#: .\auctions\templates\auctions\results.html:45
+msgid "Results appear here as soon as auctions close."
+msgstr "تظهر النتائج هنا فور إغلاق المزادات."
+
+#: .\auctions\templates\auctions\results.html:52
+#: .\auctions\templates\auctions\results.html:58
+msgid "Auctions you bid on"
+msgstr "مزادات زايدت عليها"
+
+#: .\auctions\templates\auctions\results.html:53
+#: .\auctions\templates\auctions\results.html:98
+msgid "Your sales"
+msgstr "مبيعاتك"
+
+#: .\auctions\templates\auctions\results.html:68
+#: .\auctions\templates\auctions\results.html:74
+msgid "Your highest bid"
+msgstr "أعلى مزايدة لك"
+
+#: .\auctions\templates\auctions\results.html:74
+#: .\auctions\templates\auctions\results.html:114
+msgid "Date"
+msgstr "التاريخ"
+
+#: .\auctions\templates\auctions\results.html:74
+#: .\auctions\templates\auctions\results.html:114
+msgid "Result"
+msgstr "النتيجة"
+
+#: .\auctions\templates\auctions\results.html:91
+msgid "None of the auctions you bid on have ended yet."
+msgstr "لم ينتهِ أي من المزادات التي زايدت عليها بعد."
+
+#: .\auctions\templates\auctions\results.html:91
+msgid "When they close, you'll see here whether you won."
+msgstr "عند إغلاقها سترى هنا إن كنت قد فزت."
+
+#: .\auctions\templates\auctions\results.html:106
+#: .\auctions\templates\auctions\results.html:123
+msgid "Not sold"
+msgstr "لم يُبع"
+
+#: .\auctions\templates\auctions\results.html:114
+msgid "Winner's phone"
+msgstr "هاتف الفائز"
+
+#: .\auctions\templates\auctions\results.html:131
+msgid "None of your auctions have ended yet."
+msgstr "لم ينتهِ أي من مزاداتك بعد."
+
+#: .\auctions\templates\auctions\results.html:131
+msgid "Sales appear here with the winner and final price."
+msgstr "تظهر المبيعات هنا مع الفائز والسعر النهائي."
+
+#: .\auctions\templatetags\money.py:77
+#, python-format
+msgid "%(time)s ago"
+msgstr "منذ %(time)s"
+
+#: .\auctions\templatetags\money.py:87
+msgctxt "days abbreviation"
+msgid "d"
+msgstr "ي"
+
+#: .\auctions\templatetags\money.py:88
+msgctxt "hours abbreviation"
+msgid "h"
+msgstr "س"
+
+#: .\auctions\templatetags\money.py:89
+msgctxt "minutes abbreviation"
+msgid "m"
+msgstr "د"
+
+#: .\auctions\templatetags\money.py:90
+msgctxt "seconds abbreviation"
+msgid "s"
+msgstr "ث"
+
+#: .\auctions\views.py:111
+msgid "Ended — result pending"
+msgstr "انتهى — بانتظار النتيجة"
+
+#: .\auctions\views.py:113
+msgid "Ended with no winner"
+msgstr "انتهى بلا فائز"
+
+#: .\auctions\views.py:114
+msgid "Removed by an administrator"
+msgstr "حذفه أحد المديرين"
+
+#: .\auctions\views.py:136
+msgid "You"
+msgstr "أنت"
+
+#: .\auctions\views.py:153
+msgid "Winning bid"
+msgstr "المزايدة الفائزة"
+
+#: .\auctions\views.py:154
+msgid "Current highest bid"
+msgstr "أعلى مزايدة حالية"
+
+#: .\auctions\views.py:280
+#, python-format
+msgid "From %(amount)s"
+msgstr "من %(amount)s"
+
+#: .\auctions\views.py:282
+#, python-format
+msgid "Up to %(amount)s"
+msgstr "حتى %(amount)s"
+
+#: .\auctions\views.py:395
+msgid "This auction is closed and no longer accepts bids."
+msgstr "هذا المزاد مغلق ولم يعد يقبل المزايدات."
+
+#: .\auctions\views.py:397
+msgid "This auction has not started yet."
+msgstr "لم يبدأ هذا المزاد بعد."
+
+#: .\auctions\views.py:399
+msgid "This auction has ended. Bids are no longer accepted."
+msgstr "انتهى هذا المزاد. لم تعد المزايدات مقبولة."
+
+#: .\auctions\views.py:402
+msgid "You cannot bid on your own item."
+msgstr "لا يمكنك المزايدة على سلعتك."
+
+#: .\auctions\views.py:411
+#, python-format
+msgid "Your bid is too low. The minimum bid is %(minimum)s."
+msgstr "مزايدتك منخفضة جداً. الحد الأدنى للمزايدة هو %(minimum)s."
+
+#: .\auctions\views.py:425
+msgid "Your bid has been placed. You are now the highest bidder."
+msgstr "تم تقديم مزايدتك. أنت الآن صاحب أعلى مزايدة."
+
+#: .\auctions\views.py:474
+#, python-format
+msgid "%(n)s unread"
+msgstr "%(n)s غير مقروءة"
+
+#: .\auctions\views.py:474 .\templates\settings.html:70
+msgid "You're all caught up"
+msgstr "لا يوجد جديد"
+
+#: .\auctions\views.py:479
+#, python-format
+msgid "%(n)s accounts"
+msgstr "%(n)s حساب"
+
+#: .\auctions\views.py:481
+#, python-format
+msgid "%(n)s live auctions"
+msgstr "%(n)s مزاد مباشر"
+
+#: .\auctions\views.py:483
+#, python-format
+msgid "%(n)s open"
+msgstr "%(n)s مفتوحة"
+
+#: .\auctions\views.py:492
+#, python-format
+msgid "%(n)s active"
+msgstr "%(n)s نشطة"
+
+#: .\auctions\views.py:495
+#, python-format
+msgid "%(n)s bids placed"
+msgstr "%(n)s مزايدة مقدّمة"
+
+#: .\auctions\views.py:497
+#, python-format
+msgid "%(n)s won"
+msgstr "%(n)s فوز"
+
+#: .\auctions\views.py:499
+#, python-format
+msgid "%(n)s watched"
+msgstr "%(n)s متابَعة"
+
+#: .\auctions\views.py:739
+msgid "Administrator accounts are managed in Django admin."
+msgstr "تُدار حسابات المديرين من لوحة إدارة Django."
+
+#: .\auctions\views.py:743
+#, python-format
+msgid "%(name)s has been activated."
+msgstr "تم تفعيل %(name)s."
+
+#: .\auctions\views.py:745
+#, python-format
+msgid "%(name)s has been deactivated."
+msgstr "تم تعطيل %(name)s."
+
+#: .\auctions\views.py:755
+msgid "This listing was already removed."
+msgstr "تم حذف هذا الإعلان مسبقاً."
+
+#: .\auctions\views.py:759
+#, python-format
+msgid "“%(title)s” has been removed."
+msgstr "تم حذف «%(title)s»."
+
+#: .\auctions\views.py:775
+#, python-format
+msgid "The exchange rate is now 1 USD = %(rate)s IQD."
+msgstr "سعر الصرف الآن 1 دولار = %(rate)s دينار."
+
+#: .\auctions\views.py:786
+msgid "All notifications are marked as read."
+msgstr "تم تعليم كل الإشعارات كمقروءة."
+
+#: .\auctions\views.py:796
+msgid "Removed from your watchlist."
+msgstr "تمت الإزالة من قائمة المتابعة."
+
+#: .\auctions\views.py:799
+msgid "Added to your watchlist."
+msgstr "تمت الإضافة إلى قائمة المتابعة."
+
+#: .\auctions\views.py:814
+msgid "Please describe the problem (up to 500 characters)."
+msgstr "يرجى وصف المشكلة (حتى 500 حرف)."
+
+#: .\auctions\views.py:820
+msgid "Thank you. The administrators have been notified."
+msgstr "شكراً لك. تم إبلاغ المديرين."
+
+#: .\auctions\views.py:833
+msgid "Your listing has been published."
+msgstr "تم نشر إعلانك."
+
+#: .\auctions\views.py:846
+msgid "This auction has ended and can no longer be edited."
+msgstr "انتهى هذا المزاد ولم يعد بالإمكان تعديله."
+
+#: .\auctions\views.py:858
+msgid "Your listing has been updated."
+msgstr "تم تحديث إعلانك."
+
+#: .\auctions\views.py:876
+#, python-format
+msgid "Welcome, %(name)s! Your account has been created."
+msgstr "أهلاً %(name)s! تم إنشاء حسابك."
+
+#: .\auctions\views.py:887
+msgid "Your profile has been updated."
+msgstr "تم تحديث ملفك الشخصي."
+
+#: .\auctions\views.py:899
+msgid "Your preferred currency has been saved."
+msgstr "تم حفظ عملتك المفضلة."
+
+#: .\auctions\views.py:900
+msgid "Please choose a valid currency."
+msgstr "يرجى اختيار عملة صحيحة."
+
+#: .\auctions\views.py:913
+msgid "Your password has been changed."
+msgstr "تم تغيير كلمة المرور."
+
+#: .\auctions\views.py:924
+msgid "You have been logged out successfully."
+msgstr "تم تسجيل الخروج بنجاح"
+
+#: .\templates\403.html:4 .\templates\403.html:5 .\templates\403.html:9
+msgid "Access denied"
+msgstr "تم رفض الوصول"
+
+#: .\templates\403.html:10
+msgid "Your account does not have permission to do this."
+msgstr "ليس لدى حسابك صلاحية للقيام بذلك."
+
+#: .\templates\403.html:11 .\templates\404.html:11 .\templates\500.html:21
+msgid "Back to live auctions"
+msgstr "العودة إلى المزادات الحالية"
+
+#: .\templates\404.html:4 .\templates\404.html:5 .\templates\404.html:9
+msgid "Page not found"
+msgstr "الصفحة غير موجودة"
+
+#: .\templates\404.html:10
+msgid "The page you are looking for does not exist, or the listing has been removed."
+msgstr "الصفحة التي تبحث عنها غير موجودة، أو تم حذف الإعلان."
+
+#: .\templates\500.html:11 .\templates\500.html:19
+msgid "Something went wrong"
+msgstr "حدث خطأ ما"
+
+#: .\templates\500.html:20
+msgid "The error has been logged. Please try again in a moment."
+msgstr "تم تسجيل الخطأ. يرجى المحاولة مرة أخرى بعد لحظات."
+
+#: .\templates\base.html:8
+msgid "Online auctions"
+msgstr "مزادات إلكترونية"
+
+#: .\templates\base.html:70 .\templates\registration\auth_base.html:26
+msgid "Mazadak — online auction platform"
+msgstr "مزادك — منصة مزادات إلكترونية"
+
+#: .\templates\partials\auction_card.html:30
+msgid "Time left"
+msgstr "الوقت المتبقي"
+
+#: .\templates\partials\auction_filters.html:35
+msgid "Show results"
+msgstr "عرض النتائج"
+
+#: .\templates\partials\auction_filters.html:36
+msgid "Reset"
+msgstr "إعادة تعيين"
+
+#: .\templates\partials\back.html:1
+msgid "Back"
+msgstr "رجوع"
+
+#: .\templates\partials\bid_form.html:8
+msgid "Decrease"
+msgstr "إنقاص"
+
+#: .\templates\partials\bid_form.html:11
+msgid "Increase"
+msgstr "زيادة"
+
+#: .\templates\partials\bid_form.html:13
+msgid "Minimum bid"
+msgstr "الحد الأدنى للمزايدة"
+
+#: .\templates\partials\bid_status.html:1
+msgid "Highest bid"
+msgstr "أعلى مزايدة"
+
+#: .\templates\partials\bid_status.html:1
+msgid "You were outbid"
+msgstr "تم تجاوزك"
+
+#: .\templates\partials\guestbar.html:10 .\templates\partials\sidebar.html:3
+#: .\templates\partials\tabbar.html:4
+msgid "Main menu"
+msgstr "القائمة الرئيسية"
+
+#: .\templates\partials\guestbar.html:22 .\templates\partials\guestbar.html:37
+#: .\templates\registration\register.html:4
+msgid "Sign up"
+msgstr "إنشاء حساب"
+
+#: .\templates\partials\guestbar.html:24 .\templates\partials\guestbar.html:33
+msgid "Menu"
+msgstr "القائمة"
+
+#: .\templates\partials\listing_actions.html:3
+#: .\templates\partials\notifications.html:26
+msgid "Open listing"
+msgstr "فتح الإعلان"
+
+#: .\templates\partials\listing_rows.html:47
+msgid "No listings match these filters"
+msgstr "لا توجد إعلانات تطابق عوامل التصفية"
+
+#: .\templates\partials\listing_rows.html:48
+#: .\templates\partials\user_rows.html:59
+msgid "Try another search or clear the filters."
+msgstr "جرّب بحثاً آخر أو امسح عوامل التصفية."
+
+#: .\templates\partials\my_bids.html:13 .\templates\partials\my_bids.html:28
+msgid "Bid again"
+msgstr "زايد مرة أخرى"
+
+#: .\templates\partials\my_bids.html:20
+msgid "Time"
+msgstr "الوقت"
+
+#: .\templates\partials\notifications.html:5
+msgid "Reported listings"
+msgstr "الإعلانات المبلّغ عنها"
+
+#: .\templates\partials\notifications.html:9 .\templates\settings.html:80
+msgid "Mark all as read"
+msgstr "تعليم الكل كمقروء"
+
+#: .\templates\partials\notifications.html:37
+msgid "Unread"
+msgstr "غير مقروء"
+
+#: .\templates\partials\notifications.html:42
+msgid "No reported problems."
+msgstr "لا توجد بلاغات."
+
+#: .\templates\partials\notifications.html:42
+msgid "Reports from users about listings appear here."
+msgstr "تظهر هنا بلاغات المستخدمين عن الإعلانات."
+
+#: .\templates\partials\notifications.html:42
+msgid "No notifications yet."
+msgstr "لا توجد إشعارات بعد."
+
+#: .\templates\partials\notifications.html:42
+msgid "We'll let you know about new bids, wins and sales here."
+msgstr "سنخبرك هنا بالمزايدات الجديدة والفوز والمبيعات."
+
+#: .\templates\partials\sidebar.html:9
+msgid "Collapse menu"
+msgstr "طي القائمة"
+
+#: .\templates\partials\sidebar.html:30
+#: .\templates\registration\profile.html:37
+msgid "Django admin"
+msgstr "لوحة إدارة Django"
+
+#: .\templates\partials\sidebar.html:49 .\templates\partials\tabbar.html:21
+#: .\templates\registration\profile.html:4
+#: .\templates\registration\profile.html:5
+#: .\templates\registration\profile.html:6
+msgid "Profile"
+msgstr "الملف الشخصي"
+
+#: .\templates\partials\sidebar.html:50
+#: .\templates\registration\password_change_form.html:7
+#: .\templates\registration\profile.html:26 .\templates\settings.html:4
+#: .\templates\settings.html:6 .\templates\settings.html:7
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: .\templates\partials\uploader.html:7
+msgid "Drag photos here"
+msgstr "اسحب الصور إلى هنا"
+
+#: .\templates\partials\uploader.html:9
+msgid "Add photos"
+msgstr "إضافة صور"
+
+#: .\templates\partials\uploader.html:19
+msgid "Remove photo"
+msgstr "حذف الصورة"
+
+#: .\templates\partials\user_actions.html:17
+msgid "Deactivate"
+msgstr "تعطيل"
+
+#: .\templates\partials\user_actions.html:19
+msgid "Activate"
+msgstr "تفعيل"
+
+#: .\templates\partials\user_rows.html:26
+msgid "User"
+msgstr "المستخدم"
+
+#: .\templates\partials\user_rows.html:58
+msgid "No users match these filters"
+msgstr "لا يوجد مستخدمون يطابقون عوامل التصفية"
+
+#: .\templates\registration\login.html:5
+msgid "Welcome back"
+msgstr "أهلاً بك من جديد"
+
+#: .\templates\registration\login.html:6
+msgid "Log in to follow your auctions, place bids and manage your listings."
+msgstr "سجّل دخولك لمتابعة مزاداتك وتقديم المزايدات وإدارة إعلاناتك."
+
+#: .\templates\registration\login.html:10
+#: .\templates\registration\register.html:10
+msgid "New account"
+msgstr "حساب جديد"
+
+#: .\templates\registration\login.html:19
+#: .\templates\registration\password_change_form.html:17
+#: .\templates\registration\password_reset_confirm.html:12
+#: .\templates\registration\register.html:52
+msgid "Show password"
+msgstr "إظهار كلمة المرور"
+
+#: .\templates\registration\login.html:24
+msgid "Don't have an account?"
+msgstr "ليس لديك حساب؟"
+
+#: .\templates\registration\password_change_form.html:4
+#: .\templates\registration\password_change_form.html:6
+#: .\templates\registration\password_change_form.html:7
+#: .\templates\registration\password_change_form.html:25
+#: .\templates\registration\password_reset_confirm.html:16
+#: .\templates\registration\profile.html:31 .\templates\settings.html:23
+msgid "Change password"
+msgstr "تغيير كلمة المرور"
+
+#: .\templates\registration\password_change_form.html:13
+msgid "Enter your current password, then choose a new one."
+msgstr "أدخل كلمة المرور الحالية، ثم اختر كلمة جديدة."
+
+#: .\templates\registration\password_change_form.html:22
+#: .\templates\registration\register.html:61
+msgid "At least 8 characters; avoid common or all-number passwords."
+msgstr "8 أحرف على الأقل، وتجنّب كلمات المرور الشائعة أو المكوّنة من أرقام فقط."
+
+#: .\templates\registration\password_reset_complete.html:4
+msgid "Password changed"
+msgstr "تم تغيير كلمة المرور"
+
+#: .\templates\registration\password_reset_complete.html:5
+#: .\templates\registration\password_reset_complete.html:9
+msgid "Your password has been changed"
+msgstr "تم تغيير كلمة المرور"
+
+#: .\templates\registration\password_reset_complete.html:6
+#: .\templates\registration\password_reset_complete.html:10
+msgid "You can now log in with your new password."
+msgstr "يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة."
+
+#: .\templates\registration\password_reset_confirm.html:4
+#: .\templates\registration\password_reset_confirm.html:5
+msgid "Choose a new password"
+msgstr "اختر كلمة مرور جديدة"
+
+#: .\templates\registration\password_reset_confirm.html:5
+#: .\templates\registration\password_reset_confirm.html:19
+msgid "This link is no longer valid"
+msgstr "هذا الرابط لم يعد صالحاً"
+
+#: .\templates\registration\password_reset_confirm.html:6
+msgid "Pick a strong password you don't use elsewhere."
+msgstr "اختر كلمة مرور قوية لا تستخدمها في مكان آخر."
+
+#: .\templates\registration\password_reset_confirm.html:20
+msgid "The reset link was already used or has expired. Please request a new one."
+msgstr "تم استخدام رابط إعادة التعيين أو انتهت صلاحيته. يرجى طلب رابط جديد."
+
+#: .\templates\registration\password_reset_confirm.html:21
+msgid "Request a new link"
+msgstr "طلب رابط جديد"
+
+#: .\templates\registration\password_reset_done.html:4
+#: .\templates\registration\password_reset_done.html:5
+#: .\templates\registration\password_reset_done.html:9
+msgid "Check your email"
+msgstr "تحقق من بريدك الإلكتروني"
+
+#: .\templates\registration\password_reset_done.html:6
+msgid "A reset link is on its way."
+msgstr "رابط إعادة التعيين في الطريق إليك."
+
+#: .\templates\registration\password_reset_done.html:10
+msgid "If an account exists for that email address, we have sent a link to reset your password. It may take a few minutes to arrive."
+msgstr "إذا كان هناك حساب بهذا البريد الإلكتروني، فقد أرسلنا رابطاً لإعادة تعيين كلمة المرور. قد يستغرق وصوله بضع دقائق."
+
+#: .\templates\registration\password_reset_done.html:11
+#: .\templates\registration\password_reset_form.html:13
+msgid "Back to log in"
+msgstr "العودة إلى تسجيل الدخول"
+
+#: .\templates\registration\password_reset_form.html:4
+msgid "Reset password"
+msgstr "إعادة تعيين كلمة المرور"
+
+#: .\templates\registration\password_reset_form.html:5
+msgid "Reset your password"
+msgstr "إعادة تعيين كلمة المرور"
+
+#: .\templates\registration\password_reset_form.html:6
+msgid "Enter the email address of your account and we will send you a link to choose a new password."
+msgstr "أدخل البريد الإلكتروني لحسابك وسنرسل لك رابطاً لاختيار كلمة مرور جديدة."
+
+#: .\templates\registration\password_reset_form.html:12
+msgid "Send reset link"
+msgstr "إرسال رابط إعادة التعيين"
+
+#: .\templates\registration\profile.html:18
+#, python-format
+msgid "Joined %(date)s"
+msgstr "انضم في %(date)s"
+
+#: .\templates\registration\profile.html:26
+msgid "Language, currency, password and log out"
+msgstr "اللغة، العملة، كلمة المرور وتسجيل الخروج"
+
+#: .\templates\registration\profile.html:31 .\templates\settings.html:23
+msgid "Keep your account secure"
+msgstr "حافظ على أمان حسابك"
+
+#: .\templates\registration\profile.html:37
+msgid "Categories, administrator accounts and all records"
+msgstr "الفئات وحسابات المديرين وكل السجلات"
+
+#: .\templates\registration\profile.html:45
+msgid "Edit details"
+msgstr "تعديل البيانات"
+
+#: .\templates\registration\register.html:5
+msgid "Create your account"
+msgstr "أنشئ حسابك"
+
+#: .\templates\registration\register.html:6
+msgid "Join as a buyer to bid, or as a seller to list items."
+msgstr "انضم كمشتري لتزايد، أو كبائع لعرض سلعك."
+
+#: .\templates\registration\register.html:20
+msgid "Account type"
+msgstr "نوع الحساب"
+
+#: .\templates\registration\register.html:23
+msgid "How will you use Mazadak?"
+msgstr "كيف ستستخدم مزادك؟"
+
+#: .\templates\registration\register.html:28
+msgid "Browse auctions, follow items and place bids."
+msgstr "تصفّح المزادات وتابع السلع وقدّم مزايداتك."
+
+#: .\templates\registration\register.html:34
+msgid "List items with photos, set prices and follow your sales."
+msgstr "اعرض سلعك بالصور، وحدّد الأسعار، وتابع مبيعاتك."
+
+#: .\templates\registration\register.html:43
+msgid "Your details"
+msgstr "بياناتك"
+
+#: .\templates\registration\register.html:50
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: .\templates\registration\register.html:80
+msgid "Create account"
+msgstr "إنشاء حساب"
+
+#: .\templates\settings.html:18
+msgid "Edit profile"
+msgstr "تعديل الملف الشخصي"
+
+#: .\templates\settings.html:18
+msgid "Name and email"
+msgstr "الاسم والبريد الإلكتروني"
+
+#: .\templates\settings.html:30
+msgid "Preferences"
+msgstr "التفضيلات"
+
+#: .\templates\settings.html:37
+msgid "Language"
+msgstr "اللغة"
+
+#: .\templates\settings.html:37
+msgid "The language of the whole site"
+msgstr "لغة الموقع بالكامل"
+
+#: .\templates\settings.html:44 .\templates\settings.html:59
+msgid "Save"
+msgstr "حفظ"
+
+#: .\templates\settings.html:51
+msgid "Preferred currency"
+msgstr "العملة المفضلة"
+
+#: .\templates\settings.html:51
+msgid "Prices are shown and entered in this currency"
+msgstr "تُعرض الأسعار وتُدخل بهذه العملة"
+
+#: .\templates\settings.html:70
+#, python-format
+msgid "%(counter)s unread"
+msgid_plural "%(counter)s unread"
+msgstr[0] "%(counter)s غير مقروء"
+msgstr[1] "%(counter)s غير مقروء"
+msgstr[2] "%(counter)s غير مقروءين"
+msgstr[3] "%(counter)s غير مقروءة"
+msgstr[4] "%(counter)s غير مقروء"
+msgstr[5] "%(counter)s غير مقروء"
+
+#: .\templates\settings.html:80
+msgid "Clear the unread badge"
+msgstr "إزالة شارة غير المقروء"
+
+#: .\templates\settings.html:87 .\templates\settings.html:93
+#: .\templates\settings.html:101
+msgid "Log out"
+msgstr "تسجيل الخروج"
+
+#: .\templates\settings.html:93
+msgid "Sign out of this device"
+msgstr "الخروج من هذا الجهاز"
+
+#: .\templates\settings.html:101
+msgid "Are you sure you want to log out?"
+msgstr "هل أنت متأكد أنك تريد تسجيل الخروج؟"
+
+#~ msgid "Dashboard sections"
+#~ msgstr "أقسام لوحة التحكم"
+
+#~ msgid "Username and email"
+#~ msgstr "اسم المستخدم والبريد"
+
+#~ msgid "Quick actions"
+#~ msgstr "إجراءات سريعة"
+
+#~ msgid "Manage users"
+#~ msgstr "إدارة المستخدمين"
+
+#~ msgid "Describe your item, add photos, and set the price and schedule."
+#~ msgstr "صف سلعتك، أضف الصور، وحدد السعر والموعد."
+
+#~ msgid "Tick a photo to remove it."
+#~ msgstr "حدّد الصورة لحذفها."
+
+#, python-format
+#~ msgid "Welcome, %(name)s · %(role)s"
+#~ msgstr "أهلاً %(name)s · %(role)s"
+
+#~ msgid "Monitoring"
+#~ msgstr "المراقبة"
+
+#~ msgid "Closed auctions"
+#~ msgstr "المزادات المغلقة"
+
+#~ msgid "Monitoring and reports"
+#~ msgstr "المراقبة والبلاغات"
+
+#~ msgid "Deactivate this user? They will not be able to log in."
+#~ msgstr "تعطيل هذا المستخدم؟ لن يتمكن من تسجيل الدخول."
+
+#~ msgid "Activate this user?"
+#~ msgstr "تفعيل هذا المستخدم؟"
+
+#~ msgid "There are no listings yet."
+#~ msgstr "لا توجد إعلانات بعد."
+
+#, python-format
+#~ msgid "Currently 1 USD = %(rate)s IQD."
+#~ msgstr "حالياً 1 دولار = %(rate)s دينار."
+
+#~ msgid "See the results of your ended auctions"
+#~ msgstr "عرض نتائج مزاداتك المنتهية"
+
+#~ msgid "My bidding history"
+#~ msgstr "سجل مزايداتي"
+
+#~ msgid "Every bid you have placed, newest first."
+#~ msgstr "كل مزايداتك، الأحدث أولاً."
+
+#~ msgid "Highest when bidding closed"
+#~ msgstr "الأعلى عند انتهاء المزايدة"
+
+#, python-format
+#~ msgid "%(time)s left"
+#~ msgstr "متبقٍ %(time)s"
+
+#, python-format
+#~ msgid "Starts in %(time)s"
+#~ msgstr "يبدأ بعد %(time)s"
+
+#, python-format
+#~ msgid "Sold by %(seller)s"
+#~ msgstr "البائع: %(seller)s"
+
+#~ msgid "All ended auctions"
+#~ msgstr "كل المزادات المنتهية"
+
+#~ msgid "Mazad"
+#~ msgstr "مزاد"
+
+#~ msgid "Mazad — online auction platform"
+#~ msgstr "مزاد — منصة مزادات إلكترونية"
+
+#~ msgid "Welcome back. Enter your details to continue."
+#~ msgstr "مرحباً بعودتك. أدخل بياناتك للمتابعة."
+
+#~ msgid "Member since"
+#~ msgstr "عضو منذ"
+
+#~ msgid "To change your password, log out and use “Forgot your password?” on the login page."
+#~ msgstr "لتغيير كلمة المرور، سجّل الخروج واستخدم «نسيت كلمة المرور؟» في صفحة تسجيل الدخول."
+
+#~ msgid "The administrator dashboard is not available yet."
+#~ msgstr "لوحة تحكم المدير غير متاحة بعد."
+
+#~ msgid "Open Django admin"
+#~ msgstr "فتح لوحة إدارة Django"

@@ -1,0 +1,63 @@
+{% load i18n money %}
+{# Admin user search results: cards on phones, a table on desktop. Re-rendered by admin_users (JSON). #}
+{% with page=users_result.page %}
+{% if page.object_list %}
+  <div class="admin-cards">
+    {% for member in page.object_list %}
+      <div class="card row-card">
+        <span class="avatar sm{% if not member.is_active %} soft{% endif %}" aria-hidden="true">{{ member|initials }}</span>
+        <div class="grow">
+          <b>{{ member.username }}</b>
+          <span class="small muted">{{ member.email }}</span>
+          {% if member.phone %}<span class="small muted d-block" dir="ltr" style="text-align:start">{{ member.phone }}</span>{% endif %}
+          <div class="row-x" style="gap:6px;margin-top:6px;flex-wrap:wrap">
+            {% include "partials/role_pill.html" with role=member.role label=member.get_role_display %}
+            {% if member.is_active %}<span class="pill pill-success">{% translate "Active" %}</span>{% else %}<span class="pill pill-danger">{% translate "Disabled" %}</span>{% endif %}
+          </div>
+        </div>
+        {% include "partials/user_actions.html" %}
+      </div>
+    {% endfor %}
+  </div>
+  <div class="admin-table table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "User" %}</th>
+          <th scope="col">{% translate "Phone number" %}</th>
+          <th scope="col">{% translate "Role" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+          <th scope="col">{% translate "Joined" %}</th>
+          <th scope="col">{% translate "Bids" %}</th>
+          <th scope="col">{% translate "Listings" %}</th>
+          <th scope="col"><span class="sr-only">{% translate "Action" %}</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for member in page.object_list %}
+          <tr>
+            <td>
+              <div class="user-cell">
+                <span class="avatar sm{% if not member.is_active %} soft{% endif %}" aria-hidden="true">{{ member|initials }}</span>
+                <div class="grow"><b>{{ member.username }}</b><span>{{ member.email }}</span></div>
+              </div>
+            </td>
+            <td class="nowrap">{% if member.phone %}<a href="tel:{{ member.phone }}" dir="ltr">{{ member.phone }}</a>{% else %}<span class="muted">—</span>{% endif %}</td>
+            <td>{% include "partials/role_pill.html" with role=member.role label=member.get_role_display %}</td>
+            <td>{% if member.is_active %}<span class="pill pill-success">{% translate "Active" %}</span>{% else %}<span class="pill pill-danger">{% translate "Disabled" %}</span>{% endif %}</td>
+            <td class="nowrap muted">{{ member.date_joined|date:"j M Y" }}</td>
+            <td class="num">{{ member.bid_total }}</td>
+            <td class="num">{{ member.listing_total }}</td>
+            <td>{% include "partials/user_actions.html" %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  {% translate "No users match these filters" as empty_title %}
+  {% translate "Try another search or clear the filters." as empty_text %}
+  {% translate "Clear filters" as empty_label %}
+  {% include "partials/empty.html" with icon="users" title=empty_title text=empty_text label=empty_label button_attr="data-clear-filters" %}
+{% endif %}
+{% endwith %}

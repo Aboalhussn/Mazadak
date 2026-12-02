@@ -1,0 +1,16 @@
+{# One form field in the site's input style: label above, optional leading icon, help text, errors. #}
+<div class="field{% if field.errors %} has-error{% endif %}" data-field="{{ field.html_name }}">
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {% if icon or eye %}
+    <div class="input-wrap{% if eye %} has-eye{% endif %}">
+      {% if icon %}{% include "partials/icon.html" with name=icon cls="ic-sm" %}{% endif %}
+      {{ field }}
+      {% if eye %}<button type="button" class="eye" data-eye aria-label="{{ eye }}" aria-pressed="false">{% include "partials/icon.html" with name="eye" cls="ic-sm" %}</button>{% endif %}
+    </div>
+  {% else %}
+    {{ field }}
+  {% endif %}
+  {% if field.help_text and not hide_help %}<div class="hint">{{ field.help_text|safe }}</div>{% endif %}
+  {% if field.errors %}<ul class="errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  <div class="field-error" data-error></div>
+</div>

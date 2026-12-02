@@ -1,0 +1,52 @@
+{% load static i18n %}
+{# Desktop sidebar (≥ 1024px). Dashboard sections are #hash links; sidebar.js marks the open one. #}
+<aside class="sidebar" aria-label="{% translate 'Main menu' %}">
+  <div class="side-head">
+    <a class="brand" href="{% url 'landing' %}">
+      <img src="{% static 'images/logo-mark.svg' %}" alt="" class="brand-mark" width="34" height="34">
+      <span class="brand-name">{% translate "Mazadak" %}</span>
+    </a>
+    <button type="button" class="icon-btn side-toggle" data-side-toggle aria-label="{% translate 'Collapse menu' %}" aria-expanded="true">
+      {% include "partials/icon.html" with name="sidebar" cls="ic-sm" %}
+    </button>
+  </div>
+
+  <div class="side-user">
+    <span class="avatar sm" aria-hidden="true">{{ nav_initials }}</span>
+    <div class="who">
+      <b>{{ user.username }}</b>
+      <span class="pill {% if user.is_admin %}pill-solid{% elif user.is_seller %}pill-warning{% else %}pill-info{% endif %}">{{ user.get_role_display }}</span>
+    </div>
+  </div>
+
+  <nav class="side-nav">
+    {% if user.is_admin %}
+      <a class="side-link{% if nav_page == 'dashboard' %} on{% endif %}" href="{% url 'dashboard' %}#overview" data-tab-link="overview">{% include "partials/icon.html" with name="grid" %}<span class="side-text">{% translate "Dashboard" %}</span></a>
+      <a class="side-link" href="{% url 'dashboard' %}#users" data-tab-link="users">{% include "partials/icon.html" with name="users" %}<span class="side-text">{% translate "Users" %}</span></a>
+      <a class="side-link" href="{% url 'dashboard' %}#listings" data-tab-link="listings">{% include "partials/icon.html" with name="layers" %}<span class="side-text">{% translate "Listings" %}</span></a>
+      <a class="side-link" href="{% url 'dashboard' %}#reports" data-tab-link="reports">{% include "partials/icon.html" with name="flag" %}<span class="side-text">{% translate "Reports" %}</span>{% if nav_reports %}<span class="count-badge">{{ nav_reports }}</span>{% endif %}</a>
+      <a class="side-link" href="{% url 'dashboard' %}#exchange-rate" data-tab-link="exchange-rate">{% include "partials/icon.html" with name="coins" %}<span class="side-text">{% translate "Exchange rate" %}</span></a>
+      <a class="side-link" href="{% url 'dashboard' %}#notifications" data-tab-link="notifications">{% include "partials/icon.html" with name="bell" %}<span class="side-text">{% translate "Notifications" %}</span>{% if nav_unread %}<span class="count-badge">{{ nav_unread }}</span>{% endif %}</a>
+      <a class="side-link" href="{% url 'admin:index' %}">{% include "partials/icon.html" with name="shield" %}<span class="side-text">{% translate "Django admin" %}</span></a>
+    {% elif user.is_seller %}
+      <a class="side-link{% if nav_page == 'dashboard' %} on{% endif %}" href="{% url 'dashboard' %}#overview" data-tab-link="overview">{% include "partials/icon.html" with name="grid" %}<span class="side-text">{% translate "Dashboard" %}</span></a>
+      <a class="side-link{% if nav_page == 'home' or nav_page == 'auction_list' or nav_page == 'item_detail' %} on{% endif %}" href="{% url 'auction_list' %}">{% include "partials/icon.html" with name="gavel" %}<span class="side-text">{% translate "Auctions" %}</span></a>
+      <a class="side-link{% if nav_page == 'create_auction' %} on{% endif %}" href="{% url 'create_auction' %}">{% include "partials/icon.html" with name="plus" %}<span class="side-text">{% translate "Create listing" %}</span></a>
+      <a class="side-link{% if nav_page == 'edit_auction' %} on{% endif %}" href="{% url 'dashboard' %}#listings" data-tab-link="listings">{% include "partials/icon.html" with name="package" %}<span class="side-text">{% translate "My listings" %}</span></a>
+      <a class="side-link{% if nav_page == 'results' %} on{% endif %}" href="{% url 'results' %}">{% include "partials/icon.html" with name="trophy" %}<span class="side-text">{% translate "Results" %}</span></a>
+      <a class="side-link" href="{% url 'dashboard' %}#notifications" data-tab-link="notifications">{% include "partials/icon.html" with name="bell" %}<span class="side-text">{% translate "Notifications" %}</span>{% if nav_unread %}<span class="count-badge">{{ nav_unread }}</span>{% endif %}</a>
+    {% else %}
+      <a class="side-link{% if nav_page == 'home' or nav_page == 'auction_list' or nav_page == 'item_detail' %} on{% endif %}" href="{% url 'auction_list' %}">{% include "partials/icon.html" with name="gavel" %}<span class="side-text">{% translate "Auctions" %}</span></a>
+      <a class="side-link" href="{% url 'dashboard' %}#bids" data-tab-link="bids">{% include "partials/icon.html" with name="tag" %}<span class="side-text">{% translate "My bids" %}</span></a>
+      <a class="side-link" href="{% url 'dashboard' %}#watchlist" data-tab-link="watchlist">{% include "partials/icon.html" with name="heart" %}<span class="side-text">{% translate "Watchlist" %}</span></a>
+      <a class="side-link" href="{% url 'dashboard' %}#won" data-tab-link="won">{% include "partials/icon.html" with name="trophy" %}<span class="side-text">{% translate "Won auctions" %}</span></a>
+      <a class="side-link{% if nav_page == 'results' %} on{% endif %}" href="{% url 'results' %}">{% include "partials/icon.html" with name="chart" %}<span class="side-text">{% translate "Results" %}</span></a>
+      <a class="side-link" href="{% url 'dashboard' %}#notifications" data-tab-link="notifications">{% include "partials/icon.html" with name="bell" %}<span class="side-text">{% translate "Notifications" %}</span>{% if nav_unread %}<span class="count-badge">{{ nav_unread }}</span>{% endif %}</a>
+    {% endif %}
+  </nav>
+
+  <div class="side-foot">
+    <a class="side-link{% if nav_page == 'profile' %} on{% endif %}" href="{% url 'profile' %}">{% include "partials/icon.html" with name="user" %}<span class="side-text">{% translate "Profile" %}</span></a>
+    <a class="side-link{% if nav_page == 'settings' or nav_page == 'password_change' %} on{% endif %}" href="{% url 'settings' %}">{% include "partials/icon.html" with name="settings" %}<span class="side-text">{% translate "Settings" %}</span></a>
+  </div>
+</aside>

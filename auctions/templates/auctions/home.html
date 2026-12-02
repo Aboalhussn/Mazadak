@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load i18n static money %}
+
+{% block title %}{% translate "Live auctions" %}{% endblock %}
+{% block page_title %}{% translate "Auctions" %}{% endblock %}
+{% block crumbs %}<a href="{% url 'landing' %}">{% translate "Home" %}</a><span aria-hidden="true">/</span><span>{% translate "Auctions" %}</span>{% endblock %}
+
+{% block topbar_search %}
+  {% if user.is_authenticated %}
+    <form method="get" action="{% url 'auction_list' %}" class="topbar-search" role="search">
+      <label class="input-wrap grow">
+        <span class="sr-only">{% translate "Search" %}</span>
+        {% include "partials/icon.html" with name="search" cls="ic-sm" %}
+        <input type="search" name="q" class="input" value="{{ form.q.value|default:'' }}" placeholder="{% translate 'Search auctions' %}">
+      </label>
+    </form>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+{{ category_icons|json_script:"category-icons" }}
+<div class="stack">
+  {% if not user.is_authenticated %}
+    <div>
+      <h1 class="section-title" style="font-size:24px">{% translate "Live auctions" %}</h1>
+      <p class="muted">{% translate "Browse items, follow the countdown and place your bid." %}</p>
+    </div>
+  {% endif %}
+
+  <div class="list-layout">
+    {# Phone: compact search bar + filter button that opens the filter sheet #}
+    <form method="get" class="searchbar" role="search">
+      <label class="input-wrap">
+        <span class="sr-only">{% translate "Search" %}</span>
+        {% include "partials/icon.html" with name="search" cls="ic-sm" %}
+        <input type="search" name="q" class="input" value="{{ form.q.value|default:'' }}" placeholder="{% translate 'Search auctions' %}">
+      </label>
+      {% if form.category.value %}<input type="hidden" name="category" value="{{ form.category.value }}">{% endif %}
+      {% if form.min_price.value %}<input type="hidden" name="min_price" value="{{ form.min_price.value }}">{% endif %}
+      {% if form.max_price.value %}<input type="hidden" name="max_price" value="{{ form.max_price.value }}">{% endif %}
+      <button type="button" class="icon-btn" data-open="filter-sheet" aria-haspopup="dialog" aria-label="{% translate 'Filters' %}">
+        {% include "partials/icon.html" with name="sliders" %}
+      </button>
+    </form>
+
+    {# Desktop: filter panel beside the grid. Phone: the same form inside a bottom sheet. #}
+    <div class="overlay filter-overlay" id="filter-sheet" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="filter-title">
+        {% include "partials/auction_filters.html" with sheet=True %}
+      </div>
+    </div>
+    <aside class="filter-panel card">
+      {% include "partials/auction_filters.html" %}
+    </aside>
+
+    <section class="stack" aria-labelledby="results-title">
+      <h2 id="results-title" class="sr-only">{% translate "Results" %}</h2>
+      <div class="results-bar">
+        <span class="count">{% blocktranslate count counter=page.paginator.count %}{{ counter }} auction{% plural %}{{ counter }} auctions{% endblocktranslate %}</span>
+        {% for label, query in active_filters %}
+          <a class="filter-pill" href="?{{ query }}" aria-label="{% translate 'Remove filter' %}: {{ label }}">{{ label }}{% include "partials/icon.html" with name="x" %}</a>
+        {% endfor %}
+        {% if active_filters|length > 1 %}<a class="link-btn" href="{% url 'auction_list' %}">{% translate "Clear filters" %}</a>{% endif %}
+      </div>
+      {% if form.errors %}
+        <div class="notice warning">{% include "partials/icon.html" with name="alert" cls="ic-sm" %}<div>{{ form.non_field_errors|join:" " }}{% for field in form %}{{ field.errors|join:" " }}{% endfor %}</div></div>
+      {% endif %}
+
+      {% if page.object_list %}
+        <div class="grid-cards wide">
+          {% for item in page.object_list %}
+            {% include "partials/auction_card.html" %}
+          {% endfor %}
+        </div>
+        {% if page.has_other_pages %}
+          <nav class="pager" aria-label="{% translate 'Pages' %}">
+            {% if page.has_previous %}<a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page.previous_page_number }}" aria-label="{% translate 'Previous' %}">{% include "partials/icon.html" with name="chevron-left" cls="ic-sm flip" %}</a>{% endif %}
+            <span class="on" aria-current="page">{% blocktranslate with number=page.number total=page.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktranslate %}</span>
+            {% if page.has_next %}<a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page.next_page_number }}" aria-label="{% translate 'Next' %}">{% include "partials/icon.html" with name="chevron-right" cls="ic-sm flip" %}</a>{% endif %}
+          </nav>
+        {% endif %}
+      {% elif is_filtered %}
+        {% translate "No auctions match your search." as t %}{% translate "Try other words or remove a filter." as x %}{% translate "Clear filters" as l %}
+        {% url 'auction_list' as clear_url %}
+        {% include "partials/empty.html" with icon="search" title=t text=x url=clear_url label=l %}
+      {% else %}
+        {% translate "There are no live auctions yet." as t %}{% translate "New listings appear here as soon as sellers publish them." as x %}
+        {% include "partials/empty.html" with icon="gavel" title=t text=x %}
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

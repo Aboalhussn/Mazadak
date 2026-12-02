@@ -1,0 +1,7 @@
+{% load i18n %}{% if page.has_other_pages %}
+<nav class="pager" aria-label="{% translate 'Pages' %}">
+  {% if page.has_previous %}<a href="?{{ param }}={{ page.previous_page_number }}" aria-label="{% translate 'Previous' %}">{% include "partials/icon.html" with name="chevron-left" cls="ic-sm flip" %}</a>{% endif %}
+  <span class="on" aria-current="page">{% blocktranslate with number=page.number total=page.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktranslate %}</span>
+  {% if page.has_next %}<a href="?{{ param }}={{ page.next_page_number }}" aria-label="{% translate 'Next' %}">{% include "partials/icon.html" with name="chevron-right" cls="ic-sm flip" %}</a>{% endif %}
+</nav>
+{% endif %}

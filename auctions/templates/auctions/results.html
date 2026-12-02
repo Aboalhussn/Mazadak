@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% load i18n money %}
+
+{% block title %}{% translate "Results" %}{% endblock %}
+{% block page_title %}{% translate "Results" %}{% endblock %}
+{% block crumbs %}<span>{% translate "Auction results" %}</span>{% endblock %}
+
+{% block content %}
+<div class="stack">
+  <p class="muted">{% translate "Ended auctions with their winner and final price." %}</p>
+
+  {% if all_page is not None %}
+    {# Administrators: every ended auction #}
+    {% if all_rows %}
+      <div class="admin-cards">
+        {% for item, winner_name in all_rows %}
+          <a class="card row-card" href="{% url 'item_detail' item.pk %}" style="color:inherit">
+            <div class="grow">
+              <b>{{ item.title }}</b>
+              <span class="small muted">{{ item.seller.username }} · <span class="nowrap">{{ item.end_time|when }}</span></span>
+              <div style="margin-top:6px">{% if item.status == 'closed' %}<span class="pill pill-success">{% translate "Sold" %}</span> <span class="small">{{ winner_name }}</span>{% elif item.status == 'no_winner' %}<span class="pill">{% translate "No winner" %}</span>{% else %}<span class="pill pill-warning">{% translate "Result pending" %}</span>{% endif %}</div>
+            </div>
+            <div class="end"><b class="num">{% money item.final_price %}</b></div>
+          </a>
+        {% endfor %}
+      </div>
+      <div class="admin-table table-wrap">
+        <table class="data-table">
+          <thead><tr><th scope="col">{% translate "Item" %}</th><th scope="col">{% translate "Seller" %}</th><th scope="col">{% translate "Winner" %}</th><th scope="col">{% translate "Final price" %}</th><th scope="col">{% translate "Ended" %}</th></tr></thead>
+          <tbody>
+            {% for item, winner_name in all_rows %}
+              <tr>
+                <td><a href="{% url 'item_detail' item.pk %}">{{ item.title }}</a></td>
+                <td>{{ item.seller.username }}</td>
+                <td>{% if item.status == 'closed' %}{{ winner_name }}{% elif item.status == 'no_winner' %}<span class="pill">{% translate "No winner" %}</span>{% else %}<span class="pill pill-warning">{% translate "Result pending" %}</span>{% endif %}</td>
+                <td class="nowrap"><b>{% money item.final_price %}</b></td>
+                <td class="nowrap muted">{{ item.end_time|when }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% include "partials/pager.html" with page=all_page param="page" %}
+    {% else %}
+      {% translate "No auctions have ended yet." as t %}{% translate "Results appear here as soon as auctions close." as x %}
+      {% include "partials/empty.html" with icon="trophy" title=t text=x %}
+    {% endif %}
+
+  {% else %}
+    {% if sales_page is not None %}
+      <div class="seg" role="tablist" aria-label="{% translate 'Results' %}" data-tabs>
+        <button type="button" role="tab" data-tab="bid-on" aria-controls="r-bid-on">{% translate "Auctions you bid on" %}</button>
+        <button type="button" role="tab" data-tab="sales" aria-controls="r-sales">{% translate "Your sales" %}</button>
+      </div>
+    {% endif %}
+
+    <div class="tab-panels">
+      <section id="r-bid-on" data-panel="bid-on" role="tabpanel" aria-label="{% translate 'Auctions you bid on' %}">
+        {% if bid_rows %}
+          <div class="admin-cards">
+            {% for item, winner_name in bid_rows %}
+              <a class="card row-card" href="{% url 'item_detail' item.pk %}" style="color:inherit">
+                <div class="grow">
+                  <b>{{ item.title }}</b>
+                  <span class="small muted nowrap">{{ item.end_time|when }}</span>
+                  <div style="margin-top:6px">{% include "partials/result_pill.html" %}</div>
+                </div>
+                <div class="end"><b class="num">{% money item.final_price %}</b><span class="small muted">{% translate "Your highest bid" %}: {% money item.my_top %}</span></div>
+              </a>
+            {% endfor %}
+          </div>
+          <div class="admin-table table-wrap">
+            <table class="data-table">
+              <thead><tr><th scope="col">{% translate "Item" %}</th><th scope="col">{% translate "Your highest bid" %}</th><th scope="col">{% translate "Winner" %}</th><th scope="col">{% translate "Final price" %}</th><th scope="col">{% translate "Date" %}</th><th scope="col">{% translate "Result" %}</th></tr></thead>
+              <tbody>
+                {% for item, winner_name in bid_rows %}
+                  <tr>
+                    <td><a href="{% url 'item_detail' item.pk %}">{{ item.title }}</a></td>
+                    <td class="nowrap">{% money item.my_top %}</td>
+                    <td>{% if item.status == 'closed' %}{{ winner_name }}{% else %}—{% endif %}</td>
+                    <td class="nowrap"><b>{% money item.final_price %}</b></td>
+                    <td class="nowrap muted">{{ item.end_time|when }}</td>
+                    <td>{% include "partials/result_pill.html" %}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% include "partials/pager.html" with page=bid_page param="page" %}
+        {% else %}
+          {% translate "None of the auctions you bid on have ended yet." as t %}{% translate "When they close, you'll see here whether you won." as x %}{% translate "Browse auctions" as l %}
+          {% url 'auction_list' as list_url %}
+          {% include "partials/empty.html" with icon="trophy" title=t text=x url=list_url label=l %}
+        {% endif %}
+      </section>
+
+      {% if sales_page is not None %}
+        <section id="r-sales" data-panel="sales" role="tabpanel" aria-label="{% translate 'Your sales' %}">
+          {% if sales_page.object_list %}
+            <div class="admin-cards">
+              {% for item in sales_page.object_list %}
+                <a class="card row-card" href="{% url 'item_detail' item.pk %}" style="color:inherit">
+                  <div class="grow">
+                    <b>{{ item.title }}</b>
+                    <span class="small muted nowrap">{{ item.end_time|when }}</span>
+                    <div style="margin-top:6px">{% if item.status == 'closed' %}<span class="pill pill-success">{% translate "Sold" %}</span> <span class="small">{{ item.winner.username }}</span>{% if item.winner.phone %} · <span class="small nowrap" dir="ltr">{{ item.winner.phone }}</span>{% endif %}{% elif item.status == 'no_winner' %}<span class="pill">{% translate "Not sold" %}</span>{% else %}<span class="pill pill-warning">{% translate "Result pending" %}</span>{% endif %}</div>
+                  </div>
+                  <div class="end"><b class="num">{% money item.final_price %}</b></div>
+                </a>
+              {% endfor %}
+            </div>
+            <div class="admin-table table-wrap">
+              <table class="data-table">
+                <thead><tr><th scope="col">{% translate "Item" %}</th><th scope="col">{% translate "Winner" %}</th><th scope="col">{% translate "Winner's phone" %}</th><th scope="col">{% translate "Final price" %}</th><th scope="col">{% translate "Date" %}</th><th scope="col">{% translate "Result" %}</th></tr></thead>
+                <tbody>
+                  {% for item in sales_page.object_list %}
+                    <tr>
+                      <td><a href="{% url 'item_detail' item.pk %}">{{ item.title }}</a></td>
+                      <td>{% if item.winner %}{{ item.winner.username }}{% else %}—{% endif %}</td>
+                      <td class="nowrap">{% if item.status == 'closed' and item.winner.phone %}<a href="tel:{{ item.winner.phone }}" dir="ltr">{{ item.winner.phone }}</a>{% else %}—{% endif %}</td>
+                      <td class="nowrap"><b>{% money item.final_price %}</b></td>
+                      <td class="nowrap muted">{{ item.end_time|when }}</td>
+                      <td>{% if item.status == 'closed' %}<span class="pill pill-success">{% translate "Sold" %}</span>{% elif item.status == 'no_winner' %}<span class="pill">{% translate "Not sold" %}</span>{% else %}<span class="pill pill-warning">{% translate "Result pending" %}</span>{% endif %}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            {% include "partials/pager.html" with page=sales_page param="spage" %}
+          {% else %}
+            {% translate "None of your auctions have ended yet." as t %}{% translate "Sales appear here with the winner and final price." as x %}
+            {% include "partials/empty.html" with icon="coins" title=t text=x %}
+          {% endif %}
+        </section>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

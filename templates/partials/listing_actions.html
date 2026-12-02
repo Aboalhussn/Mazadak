@@ -1,0 +1,10 @@
+{% load i18n %}
+<div class="row-x" style="gap:6px;justify-content:flex-end">
+  <a class="icon-btn" href="{% url 'item_detail' item.pk %}" aria-label="{% translate 'Open listing' %}: {{ item.title }}">{% include "partials/icon.html" with name="external" cls="ic-sm" %}</a>
+  {% if item.status != 'removed' %}
+    <form method="post" action="{% url 'remove_listing' item.pk %}" data-remove-listing data-title="{{ item.title }}">
+      {% csrf_token %}
+      <button type="submit" class="icon-btn" style="color:var(--mz-danger)" aria-label="{% translate 'Remove' %}: {{ item.title }}">{% include "partials/icon.html" with name="trash" cls="ic-sm" %}</button>
+    </form>
+  {% endif %}
+</div>

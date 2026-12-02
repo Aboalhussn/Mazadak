@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Page not found" %}{% endblock %}
+{% block page_title %}{% translate "Page not found" %}{% endblock %}
+
+{% block content %}
+<div class="error-page">
+  {% translate "Page not found" as t %}
+  {% translate "The page you are looking for does not exist, or the listing has been removed." as x %}
+  {% translate "Back to live auctions" as l %}
+  {% url 'home' as home_url %}
+  <p class="error-code" style="text-align:center">404</p>
+  {% include "partials/empty.html" with icon="search" title=t text=x url=home_url label=l %}
+</div>
+{% endblock %}

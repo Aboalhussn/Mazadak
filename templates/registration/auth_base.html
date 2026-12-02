@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{# Auth screens: curved accent header + overlapping login/new-account switch on phones; split layout on desktop. #}
+
+{% block layout %}
+{% get_current_language as LANGUAGE_CODE %}
+<div class="auth">
+  <div class="auth-head">
+    <div class="top-actions">
+      <a class="brand" href="{% url 'landing' %}">
+        <img src="{% static 'images/logo-mark-white.svg' %}" alt="" class="brand-mark" width="34" height="34">
+        <span class="brand-name">{% translate "Mazadak" %}</span>
+      </a>
+      <form method="post" action="{% url 'set_language' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% if LANGUAGE_CODE == 'ar' %}
+          <button type="submit" name="language" value="en" class="lang-btn" lang="en">English</button>
+        {% else %}
+          <button type="submit" name="language" value="ar" class="lang-btn" lang="ar">العربية</button>
+        {% endif %}
+      </form>
+    </div>
+    <h1>{% block auth_title %}{% endblock %}</h1>
+    <p>{% block auth_text %}{% endblock %}</p>
+    <div class="auth-foot">© {% now "Y" %} {% translate "Mazadak — online auction platform" %}</div>
+  </div>
+  <div class="auth-panel">
+    {% block auth_switch %}{% endblock %}
+    <main id="main" class="auth-body page-in">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}

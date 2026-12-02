@@ -1,0 +1,8 @@
+{# Empty state: icon in a soft accent circle, title, muted text, one optional button. #}
+<div class="empty{% if flat %} flat{% endif %}">
+  <span class="empty-icon">{% include "partials/icon.html" with name=icon|default:"inbox" %}</span>
+  <h3>{{ title }}</h3>
+  {% if text %}<p>{{ text }}</p>{% endif %}
+  {% if url %}<a class="btn" href="{{ url }}">{{ label }}</a>{% endif %}
+  {% if button_attr %}<button type="button" class="btn btn-outline" {{ button_attr }}>{{ label }}</button>{% endif %}
+</div>

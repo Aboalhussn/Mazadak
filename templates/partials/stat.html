@@ -1,0 +1,5 @@
+<div class="card stat">
+  <span class="icon-box{% if tone %} {{ tone }}{% endif %}">{% include "partials/icon.html" with name=icon cls="ic-sm" %}</span>
+  <b class="nowrap">{{ value }}</b>
+  <span>{{ label }}</span>
+</div>

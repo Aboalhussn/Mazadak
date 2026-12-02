@@ -1,0 +1,45 @@
+{% load i18n money %}
+{# Notifications list with unread dots, relative time ("Just now" under a minute) and "Mark all as read". #}
+<div class="card">
+  <div class="card-head">
+    <h2 class="card-title">{% if reports_only %}{% translate "Reported listings" %}{% else %}{% translate "Notifications" %}{% endif %}</h2>
+    {% if unread_count and not reports_only %}
+      <form method="post" action="{% url 'mark_notifications_read' %}" data-ajax="read">
+        {% csrf_token %}
+        <button type="submit" class="link-btn">{% include "partials/icon.html" with name="check" cls="ic-xs" %} {% translate "Mark all as read" %}</button>
+      </form>
+    {% endif %}
+  </div>
+  {% if notes %}
+    <ul class="notes">
+      {% for note in notes %}
+        <li class="note{% if not note.is_read %} unread{% endif %}">
+          <span class="icon-box {% if note.kind == 'outbid' or note.kind == 'report' %}danger{% elif note.kind == 'won' or note.kind == 'sold' %}success{% elif note.kind == 'no_winner' %}warning{% endif %}">
+            {% if note.kind == 'outbid' %}{% include "partials/icon.html" with name="alert" cls="ic-sm" %}{% elif note.kind == 'new_bid' %}{% include "partials/icon.html" with name="gavel" cls="ic-sm" %}{% elif note.kind == 'won' %}{% include "partials/icon.html" with name="trophy" cls="ic-sm" %}{% elif note.kind == 'sold' %}{% include "partials/icon.html" with name="coins" cls="ic-sm" %}{% elif note.kind == 'report' %}{% include "partials/icon.html" with name="flag" cls="ic-sm" %}{% else %}{% include "partials/icon.html" with name="info" cls="ic-sm" %}{% endif %}
+          </span>
+          <div class="grow">
+            {% if note.item %}<a href="{% url 'item_detail' note.item_id %}">{{ note.text }}</a>{% else %}{{ note.text }}{% endif %}
+            {% if note.message %}<div class="reason" dir="auto">{{ note.message }}</div>{% endif %}
+            <time datetime="{{ note.timestamp|date:'c' }}" title="{{ note.timestamp|when }}">{{ note.timestamp|ago }}</time>
+            {% if reports_only and note.item and note.item.status != 'removed' %}
+              <div class="row-x" style="margin-top:8px;gap:8px">
+                <a class="btn btn-ghost btn-sm" href="{% url 'item_detail' note.item_id %}">{% include "partials/icon.html" with name="external" cls="ic-xs" %} {% translate "Open listing" %}</a>
+                <form method="post" action="{% url 'remove_listing' note.item_id %}" data-remove-listing data-title="{{ note.item.title }}">
+                  {% csrf_token %}
+                  <input type="hidden" name="next" value="{% url 'dashboard' %}#reports">
+                  <button type="submit" class="btn btn-danger-outline btn-sm">{% include "partials/icon.html" with name="trash" cls="ic-xs" %} {% translate "Remove listing" %}</button>
+                </form>
+              </div>
+            {% elif reports_only and note.item %}
+              <div style="margin-top:6px"><span class="pill pill-danger">{% translate "Removed" %}</span></div>
+            {% endif %}
+          </div>
+          {% if not note.is_read %}<span class="unread-dot" aria-label="{% translate 'Unread' %}"></span>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    {% if reports_only %}{% translate "No reported problems." as t %}{% translate "Reports from users about listings appear here." as x %}{% else %}{% translate "No notifications yet." as t %}{% translate "We'll let you know about new bids, wins and sales here." as x %}{% endif %}
+    {% include "partials/empty.html" with icon="bell" title=t text=x flat=True %}
+  {% endif %}
+</div>

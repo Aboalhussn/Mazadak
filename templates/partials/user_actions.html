@@ -1,0 +1,23 @@
+{% load i18n %}
+{# Details sheet + enable/disable (confirmation modal, then POST + CSRF to toggle_user). #}
+<div class="row-x" style="gap:6px;justify-content:flex-end">
+  <button type="button" class="icon-btn" data-user-details
+          data-username="{{ member.username }}" data-email="{{ member.email }}" data-phone="{{ member.phone }}"
+          data-name="{{ member.get_full_name }}" data-role="{{ member.get_role_display }}"
+          data-active="{{ member.is_active|yesno:'1,0' }}" data-joined="{{ member.date_joined|date:'j M Y' }}"
+          data-bids="{{ member.bid_total }}" data-listings="{{ member.listing_total }}"
+          aria-label="{% translate 'Details' %}: {{ member.username }}">
+    {% include "partials/icon.html" with name="more" cls="ic-sm" %}
+  </button>
+  {% if not member.is_admin %}
+    <form method="post" action="{% url 'toggle_user' member.pk %}" data-toggle-user
+          data-username="{{ member.username }}" data-active="{{ member.is_active|yesno:'1,0' }}">
+      {% csrf_token %}
+      {% if member.is_active %}
+        <button type="submit" class="icon-btn" style="color:var(--mz-danger)" aria-label="{% translate 'Deactivate' %}: {{ member.username }}">{% include "partials/icon.html" with name="user-x" cls="ic-sm" %}</button>
+      {% else %}
+        <button type="submit" class="icon-btn" style="color:var(--mz-success)" aria-label="{% translate 'Activate' %}: {{ member.username }}">{% include "partials/icon.html" with name="user-check" cls="ic-sm" %}</button>
+      {% endif %}
+    </form>
+  {% endif %}
+</div>

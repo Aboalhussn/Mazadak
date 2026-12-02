@@ -1,0 +1,326 @@
+{% load static i18n money %}<!doctype html>
+{% get_current_language as LANGUAGE_CODE %}{% get_current_language_bidi as LANGUAGE_BIDI %}
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mazadak · {% translate "Bid on what you love. Sell what you don't need." %}</title>
+  <meta name="description" content="{% translate "Mazadak is a live online auction platform: real-time bids, a clear countdown on every item, and prices in US dollars or Iraqi dinars." %}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{% static 'css/landing.css' %}?v=3">
+</head>
+<body class="lp">
+  <a class="skip" href="#main">{% translate "Skip to content" %}</a>
+
+  <header class="lp-nav" id="lp-nav">
+    <div class="lp-wrap lp-nav-in">
+      <a class="lp-brand" href="{% url 'landing' %}" aria-label="Mazadak">
+        <img src="{% static 'images/logo-mark.svg' %}" alt="" width="34" height="34">
+        <span>{% translate "Mazadak" %}</span>
+      </a>
+      <nav class="lp-links" aria-label="{% translate 'Main' %}">
+        <a href="#features">{% translate "Features" %}</a>
+        <a href="#how">{% translate "How it works" %}</a>
+        <a href="#live">{% translate "Live auctions" %}</a>
+        <a href="#categories">{% translate "Categories" %}</a>
+        <a href="#faq">{% translate "FAQ" %}</a>
+      </nav>
+      <div class="lp-actions">
+        <form method="post" action="{% url 'set_language' %}" class="lp-lang">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          {% if LANGUAGE_CODE == 'ar' %}
+            <button type="submit" name="language" value="en" lang="en">EN</button>
+          {% else %}
+            <button type="submit" name="language" value="ar" lang="ar">عربي</button>
+          {% endif %}
+        </form>
+        <a class="lp-btn lp-btn-ghost lp-hide-sm" href="{% url 'login' %}">{% translate "Log in" %}</a>
+        <a class="lp-btn lp-btn-primary lp-hide-sm" href="{% url 'register' %}">{% translate "Create an account" %}</a>
+        <button class="lp-burger" type="button" aria-controls="lp-menu" aria-expanded="false" aria-label="{% translate 'Toggle navigation' %}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="lp-menu" id="lp-menu" hidden>
+      <a href="#features">{% translate "Features" %}</a>
+      <a href="#how">{% translate "How it works" %}</a>
+      <a href="#live">{% translate "Live auctions" %}</a>
+      <a href="#categories">{% translate "Categories" %}</a>
+      <a href="#faq">{% translate "FAQ" %}</a>
+      <div class="lp-menu-cta">
+        <a class="lp-btn lp-btn-primary" href="{% url 'register' %}">{% translate "Create an account" %}</a>
+        <a class="lp-btn lp-btn-outline" href="{% url 'login' %}">{% translate "Log in" %}</a>
+        <a class="lp-btn lp-btn-ghost" href="{% url 'home' %}">{% translate "Browse as guest" %}</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="lp-hero">
+      <div class="lp-wrap lp-hero-in">
+        <div class="lp-hero-copy reveal">
+          <span class="lp-eyebrow"><span class="lp-pulse" aria-hidden="true"></span>{% translate "Online auctions in Iraq" %}</span>
+          <h1>{% translate "Bid on what you love. Sell what you don't need." %}</h1>
+          <p class="lp-lead">{% translate "Mazadak is a live online auction platform: real-time bids, a clear countdown on every item, and prices in US dollars or Iraqi dinars." %}</p>
+          <div class="lp-cta">
+            <a class="lp-btn lp-btn-primary lp-btn-lg" href="{% url 'register' %}">{% translate "Get started for free" %}</a>
+            <a class="lp-btn lp-btn-outline lp-btn-lg" href="{% url 'home' %}">
+              {% translate "Browse as guest" %}
+              <svg class="lp-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <p class="lp-note">{% translate "Already have an account?" %} <a href="{% url 'login' %}">{% translate "Log in" %}</a></p>
+        </div>
+
+        <div class="lp-hero-visual reveal" aria-hidden="true">
+          <div class="lp-blob"></div>
+          <div class="lp-card lp-card-main">
+            <div class="lp-card-img">
+              {% if hero_item and hero_item.cover_image %}
+                <img src="{{ hero_item.cover_image.image.url }}" alt="">
+              {% else %}
+                <img class="lp-card-mark" src="{% static 'images/logo-mark-white.svg' %}" alt="">
+              {% endif %}
+              <span class="lp-pill lp-pill-live">{% translate "Live" %}</span>
+            </div>
+            <div class="lp-card-body">
+              <div class="lp-card-title">{% if hero_item %}{{ hero_item.title }}{% else %}{% translate "Classic wristwatch" %}{% endif %}</div>
+              <div class="lp-card-row">
+                <div>
+                  <div class="lp-muted">{% translate "Current bid" %}</div>
+                  <div class="lp-price">{% if hero_item %}{% money hero_item.current_price %}{% else %}$245.00{% endif %}</div>
+                </div>
+                <div class="lp-end">
+                  <div class="lp-muted">{% translate "Ends in" %}</div>
+                  <div class="lp-timer" dir="ltr" data-demo-timer>02:14:09</div>
+                </div>
+              </div>
+              <div class="lp-fakebtn">{% translate "Place a bid" %}</div>
+            </div>
+          </div>
+          <div class="lp-float lp-float-1">
+            <span class="lp-ico lp-ico-ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>
+            <div><b>{% translate "New bid" %}</b><span dir="ltr">+ $5.00</span></div>
+          </div>
+          <div class="lp-float lp-float-2">
+            <span class="lp-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+            <div><b>{% translate "You're the highest bidder" %}</b><span>{% translate "Just now" %}</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lp-wrap">
+        <dl class="lp-stats reveal">
+          <div><dt>{% translate "Members" %}</dt><dd data-count="{{ stats.members }}">{{ stats.members }}</dd></div>
+          <div><dt>{% translate "Live auctions" %}</dt><dd data-count="{{ stats.live }}">{{ stats.live }}</dd></div>
+          <div><dt>{% translate "Bids placed" %}</dt><dd data-count="{{ stats.bids }}">{{ stats.bids }}</dd></div>
+          <div><dt>{% translate "Categories" %}</dt><dd data-count="{{ stats.categories }}">{{ stats.categories }}</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="lp-section" id="features">
+      <div class="lp-wrap">
+        <div class="lp-head reveal">
+          <span class="lp-kicker">{% translate "Features" %}</span>
+          <h2>{% translate "Everything an auction needs" %}</h2>
+          <p>{% translate "Built for buyers and sellers, from the first bid to the final result." %}</p>
+        </div>
+        <div class="lp-grid3">
+          <article class="lp-feature reveal">
+            <span class="lp-ibox"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></span>
+            <h3>{% translate "Real-time bidding" %}</h3>
+            <p>{% translate "The price and bid count update live on the item page, without refreshing." %}</p>
+          </article>
+          <article class="lp-feature reveal">
+            <span class="lp-ibox"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span>
+            <h3>{% translate "Countdown on every item" %}</h3>
+            <p>{% translate "Know exactly when an auction opens and closes, in Baghdad time." %}</p>
+          </article>
+          <article class="lp-feature reveal">
+            <span class="lp-ibox"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
+            <h3>{% translate "Watchlist" %}</h3>
+            <p>{% translate "Follow items you like and come back before they close." %}</p>
+          </article>
+          <article class="lp-feature reveal">
+            <span class="lp-ibox"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+            <h3>{% translate "Instant notifications" %}</h3>
+            <p>{% translate "Get notified when someone outbids you, when you win, or when your item sells." %}</p>
+          </article>
+          <article class="lp-feature reveal">
+            <span class="lp-ibox"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span>
+            <h3>{% translate "Dollars or dinars" %}</h3>
+            <p>{% translate "See every price in USD or IQD at the exchange rate set by the administrator." %}</p>
+          </article>
+          <article class="lp-feature reveal">
+            <span class="lp-ibox"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>{% translate "Safe and moderated" %}</h3>
+            <p>{% translate "Report any suspicious listing; administrators review reports and remove violations." %}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="lp-section lp-soft" id="how">
+      <div class="lp-wrap">
+        <div class="lp-head reveal">
+          <span class="lp-kicker">{% translate "How it works" %}</span>
+          <h2>{% translate "Three steps, either way" %}</h2>
+        </div>
+        <div class="lp-seg reveal" role="tablist" aria-label="{% translate 'How it works' %}">
+          <button type="button" role="tab" id="tab-buy" aria-controls="panel-buy" aria-selected="true">{% translate "For buyers" %}</button>
+          <button type="button" role="tab" id="tab-sell" aria-controls="panel-sell" aria-selected="false" tabindex="-1">{% translate "For sellers" %}</button>
+        </div>
+        <ol class="lp-steps" id="panel-buy" role="tabpanel" aria-labelledby="tab-buy">
+          <li class="reveal"><span class="lp-num">1</span><h3>{% translate "Create a free account" %}</h3><p>{% translate "Sign up as a buyer in under a minute." %}</p></li>
+          <li class="reveal"><span class="lp-num">2</span><h3>{% translate "Find an item and bid" %}</h3><p>{% translate "Bid at least the minimum increment above the current price." %}</p></li>
+          <li class="reveal"><span class="lp-num">3</span><h3>{% translate "Win when the clock hits zero" %}</h3><p>{% translate "The highest bid when the auction closes wins the item." %}</p></li>
+        </ol>
+        <ol class="lp-steps" id="panel-sell" role="tabpanel" aria-labelledby="tab-sell" hidden>
+          <li><span class="lp-num">1</span><h3>{% translate "Sign up as a seller" %}</h3><p>{% translate "Choose the seller account type when you create your account." %}</p></li>
+          <li><span class="lp-num">2</span><h3>{% translate "List your item" %}</h3><p>{% translate "Add photos, a starting price, a minimum increment and the auction times." %}</p></li>
+          <li><span class="lp-num">3</span><h3>{% translate "Follow your sales" %}</h3><p>{% translate "Watch the bids come in and see the final result on your dashboard." %}</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Live auctions -->
+    <section class="lp-section" id="live">
+      <div class="lp-wrap">
+        <div class="lp-head lp-head-row reveal">
+          <div>
+            <span class="lp-kicker">{% translate "Live auctions" %}</span>
+            <h2>{% translate "Live right now" %}</h2>
+            <p>{% translate "A few of the auctions open for bidding at this moment." %}</p>
+          </div>
+          <a class="lp-btn lp-btn-outline" href="{% url 'home' %}">{% translate "View all auctions" %}</a>
+        </div>
+        {% if live_items %}
+          <div class="lp-grid4">
+            {% for item in live_items %}
+              <a class="lp-auction reveal" href="{% url 'item_detail' item.pk %}">
+                <div class="lp-auction-img">
+                  {% with cover=item.cover_image %}
+                    {% if cover %}<img src="{{ cover.image.url }}" alt="{{ item.title }}" loading="lazy">{% else %}<img class="lp-card-mark" src="{% static 'images/logo-mark-white.svg' %}" alt="">{% endif %}
+                  {% endwith %}
+                  <span class="lp-pill lp-pill-live">{% translate "Live" %}</span>
+                </div>
+                <div class="lp-auction-body">
+                  <span class="lp-muted">{{ item.category.display_name }}</span>
+                  <h3>{{ item.title }}</h3>
+                  <div class="lp-card-row">
+                    <div><div class="lp-muted">{% if item.bid_count %}{% translate "Current bid" %}{% else %}{% translate "Starting price" %}{% endif %}</div><div class="lp-price">{% money item.current_price %}</div></div>
+                    <div class="lp-end"><div class="lp-muted">{% translate "Ends in" %}</div><div class="lp-timer" dir="ltr" data-end-ms="{{ item.end_time|date:'U' }}000">{{ item.end_time|timeuntil }}</div></div>
+                  </div>
+                </div>
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="lp-empty reveal">
+            <span class="lp-ibox"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span>
+            <p>{% translate "No live auctions at the moment. Check back soon." %}</p>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="lp-section lp-soft" id="categories">
+      <div class="lp-wrap">
+        <div class="lp-head reveal">
+          <span class="lp-kicker">{% translate "Categories" %}</span>
+          <h2>{% translate "Browse by category" %}</h2>
+        </div>
+        <div class="lp-cats">
+          {% for c in categories %}
+            <a class="lp-cat reveal" href="{% url 'home' %}?category={{ c.pk }}">
+              <span class="lp-ibox"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ c.icon|safe }}</svg></span>
+              <span class="lp-cat-name">{{ c.display_name }}</span>
+              <span class="lp-muted">{{ c.live_count }} {% translate "open" %}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Seller band -->
+    <section class="lp-section">
+      <div class="lp-wrap">
+        <div class="lp-band reveal">
+          <div>
+            <h2>{% translate "Have something to sell?" %}</h2>
+            <p>{% translate "List it in minutes and let buyers compete for it." %}</p>
+          </div>
+          <a class="lp-btn lp-btn-white lp-btn-lg" href="{% url 'register' %}">{% translate "Start selling" %}</a>
+          <img class="lp-band-mark" src="{% static 'images/logo-mark-white.svg' %}" alt="" aria-hidden="true">
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="lp-section lp-soft" id="faq">
+      <div class="lp-wrap lp-narrow">
+        <div class="lp-head reveal">
+          <span class="lp-kicker">{% translate "FAQ" %}</span>
+          <h2>{% translate "Frequently asked questions" %}</h2>
+        </div>
+        <div class="lp-faq">
+          <details class="reveal"><summary>{% translate "Do I need an account to browse?" %}</summary><p>{% translate "No. You can browse every auction as a guest. You need an account to bid, follow items or sell." %}</p></details>
+          <details class="reveal"><summary>{% translate "How do I know if I won?" %}</summary><p>{% translate "When the auction closes, the highest bidder wins. You get a notification and the result appears on your dashboard and the results page." %}</p></details>
+          <details class="reveal"><summary>{% translate "Can I bid on my own item?" %}</summary><p>{% translate "No. Sellers cannot bid on their own listings, which keeps every auction fair." %}</p></details>
+          <details class="reveal"><summary>{% translate "Which currencies are supported?" %}</summary><p>{% translate "Prices are shown in US dollars or Iraqi dinars. Pick your currency in your profile." %}</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="lp-section">
+      <div class="lp-wrap lp-final reveal">
+        <h2>{% translate "Ready for your first auction?" %}</h2>
+        <p>{% translate "Join Mazadak today, or take a look around first." %}</p>
+        <div class="lp-cta lp-cta-center">
+          <a class="lp-btn lp-btn-primary lp-btn-lg" href="{% url 'register' %}">{% translate "Create an account" %}</a>
+          <a class="lp-btn lp-btn-outline lp-btn-lg" href="{% url 'login' %}">{% translate "Log in" %}</a>
+          <a class="lp-btn lp-btn-ghost lp-btn-lg" href="{% url 'home' %}">{% translate "Browse as guest" %}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-wrap lp-foot-grid">
+      <div class="lp-foot-brand">
+        <a class="lp-brand" href="{% url 'landing' %}"><img src="{% static 'images/logo-mark-white.svg' %}" alt="" width="34" height="34"><span>{% translate "Mazadak" %}</span></a>
+        <p>{% translate "A live online auction platform." %}</p>
+      </div>
+      <div>
+        <h4>{% translate "Platform" %}</h4>
+        <a href="{% url 'home' %}">{% translate "Live auctions" %}</a>
+        <a href="#categories">{% translate "Categories" %}</a>
+        <a href="#how">{% translate "How it works" %}</a>
+        <a href="#faq">{% translate "FAQ" %}</a>
+      </div>
+      <div>
+        <h4>{% translate "Account" %}</h4>
+        <a href="{% url 'login' %}">{% translate "Log in" %}</a>
+        <a href="{% url 'register' %}">{% translate "Create an account" %}</a>
+        <a href="{% url 'password_reset' %}">{% translate "Forgot your password?" %}</a>
+        <a href="{% url 'home' %}">{% translate "Browse as guest" %}</a>
+      </div>
+    </div>
+    <div class="lp-wrap lp-foot-bottom">
+      <span>© {% now "Y" %} Mazadak. {% translate "All rights reserved." %}</span>
+      <span>{% translate "Graduation project" %}</span>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/landing.js' %}?v=1"></script>
+</body>
+</html>

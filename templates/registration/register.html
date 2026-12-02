@@ -1,0 +1,86 @@
+{% extends "registration/auth_base.html" %}
+{% load i18n static %}
+
+{% block title %}{% translate "Sign up" %}{% endblock %}
+{% block auth_title %}{% translate "Create your account" %}{% endblock %}
+{% block auth_text %}{% translate "Join as a buyer to bid, or as a seller to list items." %}{% endblock %}
+{% block auth_switch %}
+  <nav class="auth-switch" aria-label="{% translate 'Account' %}">
+    <a href="{% url 'login' %}">{% translate "Log in" %}</a>
+    <a href="{% url 'register' %}" class="on" aria-current="page">{% translate "New account" %}</a>
+  </nav>
+{% endblock %}
+
+{% block content %}
+<form method="post" class="wizard" data-wizard novalidate>
+  {% csrf_token %}
+  <div class="steps" data-steps aria-label="{% translate 'Steps' %}"></div>
+  {% if form.non_field_errors %}<ul class="errorlist nonfield">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+
+  {% translate "Account type" as s1 %}
+  <section class="wiz-step" data-title="{{ s1 }}">
+    <fieldset class="field{% if form.role.errors %} has-error{% endif %}" style="border:0;padding:0;margin:0" data-field-box>
+      <legend class="label" style="margin-bottom:8px">{% translate "How will you use Mazadak?" %}</legend>
+      <div class="options" role="radiogroup">
+        <label class="option">
+          <input type="radio" name="role" value="buyer" required {% if form.role.value == 'buyer' or not form.role.value %}checked{% endif %}>
+          <span class="icon-box">{% include "partials/icon.html" with name="bag" %}</span>
+          <span><span class="option-title d-block">{% translate "Buyer" %}</span><span class="option-sub">{% translate "Browse auctions, follow items and place bids." %}</span></span>
+          <span class="radio" aria-hidden="true"></span>
+        </label>
+        <label class="option">
+          <input type="radio" name="role" value="seller" required {% if form.role.value == 'seller' %}checked{% endif %}>
+          <span class="icon-box">{% include "partials/icon.html" with name="store" %}</span>
+          <span><span class="option-title d-block">{% translate "Seller" %}</span><span class="option-sub">{% translate "List items with photos, set prices and follow your sales." %}</span></span>
+          <span class="radio" aria-hidden="true"></span>
+        </label>
+      </div>
+      {% if form.role.errors %}<ul class="errorlist">{% for e in form.role.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      <div class="field-error" data-error></div>
+    </fieldset>
+  </section>
+
+  {% translate "Your details" as s2 %}
+  <section class="wiz-step" data-title="{{ s2 }}">
+    {% include "partials/field.html" with field=form.username icon="user" hide_help=True %}
+    {% include "partials/field.html" with field=form.email icon="mail" %}
+    {% include "partials/field.html" with field=form.phone icon="phone" %}
+  </section>
+
+  {% translate "Password" as s3 %}
+  <section class="wiz-step" data-title="{{ s3 }}">
+    {% translate "Show password" as eye %}
+    <div class="field{% if form.password1.errors %} has-error{% endif %}">
+      <label for="id_password1">{{ form.password1.label }}</label>
+      <div class="input-wrap has-eye">
+        {% include "partials/icon.html" with name="lock" cls="ic-sm" %}
+        <input type="password" name="password1" id="id_password1" autocomplete="new-password" minlength="8" required>
+        <button type="button" class="eye" data-eye aria-label="{{ eye }}" aria-pressed="false">{% include "partials/icon.html" with name="eye" cls="ic-sm" %}</button>
+      </div>
+      <div class="strength" data-strength-for="id_password1" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="hint">{% translate "At least 8 characters; avoid common or all-number passwords." %} <b data-strength-label aria-live="polite"></b></div>
+      {% if form.password1.errors %}<ul class="errorlist">{% for e in form.password1.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      <div class="field-error" data-error></div>
+    </div>
+    <div class="field{% if form.password2.errors %} has-error{% endif %}">
+      <label for="id_password2">{{ form.password2.label }}</label>
+      <div class="input-wrap has-eye">
+        {% include "partials/icon.html" with name="lock" cls="ic-sm" %}
+        <input type="password" name="password2" id="id_password2" autocomplete="new-password" data-match="password1" required>
+        <button type="button" class="eye" data-eye aria-label="{{ eye }}" aria-pressed="false">{% include "partials/icon.html" with name="eye" cls="ic-sm" %}</button>
+      </div>
+      {% if form.password2.errors %}<ul class="errorlist">{% for e in form.password2.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+      <div class="field-error" data-error></div>
+    </div>
+  </section>
+
+  <div class="wiz-nav">
+    <button type="button" class="btn btn-outline js-only" data-wiz-prev hidden>{% include "partials/icon.html" with name="chevron-left" cls="ic-sm flip" %} {% translate "Previous" %}</button>
+    <button type="button" class="btn js-only" data-wiz-next>{% translate "Next" %} {% include "partials/icon.html" with name="chevron-right" cls="ic-sm flip" %}</button>
+    <button type="submit" class="btn" data-wiz-submit>{% include "partials/icon.html" with name="user-plus" cls="ic-sm" %} {% translate "Create account" %}</button>
+  </div>
+  <p class="small muted" style="text-align:center">{% translate "Already have an account?" %} <a href="{% url 'login' %}">{% translate "Log in" %}</a></p>
+</form>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/wizard.js' %}?v=2"></script>{% endblock %}
